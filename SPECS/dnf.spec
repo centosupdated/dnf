@@ -72,7 +72,7 @@ It supports RPMs, modules and comps groups & environments.
 
 Name:           dnf
 Version:        2.7.5
-Release:        17%{?dist}
+Release:        19%{?dist}
 Summary:        %{pkg_summary}
 # For a breakdown of the licensing, see PACKAGE-LICENSING
 License:        GPLv2+ and GPLv2 and GPL
@@ -84,6 +84,10 @@ Patch2:         0003-Remove-unnecessary-code-for-set-cacheonly.patch
 Patch3:         0005-compatibility-gpgme.patch
 Patch4:         0006-util-Correctly-source-errno.EEXIST.patch
 Patch5:         0007-fix-tests.patch
+Patch6:         0008-system-and-cmdline-repos-hotfixes.patch
+Patch7:         0009-Allow-usage-of--C-and-with-modified-cachedir-RhBug1643129.patch
+Patch8:         0010-Fix-priority-cachedir-priority-with---cacheonly.patch
+
 BuildArch:      noarch
 BuildRequires:  cmake
 BuildRequires:  gettext
@@ -465,6 +469,12 @@ rm -vf %{buildroot}%{_bindir}/dnf-automatic-*
 %endif
 
 %changelog
+* Thu Nov 08 2018 Jaroslav Mracek <jmracek@redhat.com> - 2.7.5-19
+- Backport patches for RHBZ#1643129 from upstream dnf-2-modularity
+
+* Mon Sep 24 2018 Marek Blaha <mblaha@redhat.com> - 2.7.5-18
+- Exclude system and commandline pkg from filtering (RhBug:1630226)
+
 * Mon Jul 23 2018 Marek Blaha <mblaha@redhat.com> - 2.7.5-17
 - Rename yum4 subpackage to nextgen-yum4
 - Correct Source0 URL

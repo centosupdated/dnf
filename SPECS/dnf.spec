@@ -1,13 +1,13 @@
 # default dependencies
-%global hawkey_version 0.11.1
-%global librepo_version 1.8.1
+%global hawkey_version 0.22.5
 %global libcomps_version 0.1.8
 %global libmodulemd_version 1.4.0
-%global python_smartcols_version 0.3.0
 %global rpm_version 4.14.0
 
 # conflicts
-%global conflicts_dnf_plugins_core_version 2.1.3
+%global conflicts_dnf_plugins_core_version 4.0.2
+%global conflicts_dnf_plugins_extras_version 3.0.2
+%global conflicts_dnfdaemon_version 0.3.19
 
 # override dependencies for rhel 7
 %if 0%{?rhel} == 7
@@ -30,7 +30,8 @@
 %bcond_without python3
 %endif
 
-%if 0%{?rhel} >= 8
+%if 0%{?rhel} >= 8 || 0%{?fedora} > 29
+# Disable python2 build
 %bcond_with python2
 %else
 %bcond_without python2
@@ -39,7 +40,7 @@
 # configurable name for the compat yum package
 %global yum_subpackage_name %{name}-yum
 
-# provide yum4 on rhel <= 7 to avoid conflict with existing yum
+# provide nextgen-yum4 on rhel <= 7 to avoid conflict with existing yum
 %if 0%{?rhel} && 0%{?rhel} <= 7
     %global yum_subpackage_name nextgen-yum4
 %endif
@@ -71,22 +72,14 @@
 It supports RPMs, modules and comps groups & environments.
 
 Name:           dnf
-Version:        2.7.5
-Release:        19%{?dist}
+Version:        4.0.9.2
+Release:        1%{?dist}
 Summary:        %{pkg_summary}
 # For a breakdown of the licensing, see PACKAGE-LICENSING
 License:        GPLv2+ and GPLv2 and GPL
 URL:            https://github.com/rpm-software-management/dnf
-Source0:        %{url}/archive/%{version}-modularity-6/%{name}-%{version}-modularity-6.tar.gz
-Patch0:         0001-Allow-to-set-cacheonly-from-commands-and-conf-RhBug-.patch
-Patch1:         0002-Remove-redundant-conf-option-cacheonly.patch
-Patch2:         0003-Remove-unnecessary-code-for-set-cacheonly.patch
-Patch3:         0005-compatibility-gpgme.patch
-Patch4:         0006-util-Correctly-source-errno.EEXIST.patch
-Patch5:         0007-fix-tests.patch
-Patch6:         0008-system-and-cmdline-repos-hotfixes.patch
-Patch7:         0009-Allow-usage-of--C-and-with-modified-cachedir-RhBug1643129.patch
-Patch8:         0010-Fix-priority-cachedir-priority-with---cacheonly.patch
+Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
+Patch0:         1293.patch
 
 BuildArch:      noarch
 BuildRequires:  cmake
@@ -112,6 +105,7 @@ Recommends:     (python2-dbus if NetworkManager)
 Recommends:     (%{_bindir}/sqlite3 if bash-completion)
 %endif
 %{?systemd_requires}
+Provides:       dnf-command(alias)
 Provides:       dnf-command(autoremove)
 Provides:       dnf-command(check-update)
 Provides:       dnf-command(clean)
@@ -136,6 +130,8 @@ Provides:       dnf-command(upgrade)
 Provides:       dnf-command(upgrade-to)
 Conflicts:      python2-dnf-plugins-core < %{conflicts_dnf_plugins_core_version}
 Conflicts:      python3-dnf-plugins-core < %{conflicts_dnf_plugins_core_version}
+Conflicts:      python2-dnf-plugins-extras < %{conflicts_dnf_plugins_extras_version}
+Conflicts:      python3-dnf-plugins-extras < %{conflicts_dnf_plugins_extras_version}
 
 %description
 %{pkg_description}
@@ -153,7 +149,11 @@ Common data and configuration files for DNF
 Requires:       %{name} = %{version}-%{release}
 Summary:        %{pkg_summary}
 %if 0%{?fedora}
+%if 0%{?fedora} >= 30
 Conflicts:      yum
+%else
+Conflicts:      yum < 3.4.3-505
+%endif
 %endif
 
 %description -n %{yum_subpackage_name}
@@ -165,45 +165,50 @@ Summary:        Python 2 interface to DNF
 %{?python_provide:%python_provide python2-%{name}}
 BuildRequires:  python2-devel
 BuildRequires:  python2-hawkey >= %{hawkey_version}
+BuildRequires:  python2-libdnf >= %{hawkey_version}
 BuildRequires:  python2-libcomps >= %{libcomps_version}
-BuildRequires:  python-librepo >= %{librepo_version}
+BuildRequires:  python2-libdnf
 BuildRequires:  python2-nose
+BuildRequires:  libmodulemd >= %{libmodulemd_version}
+Requires:       libmodulemd >= %{libmodulemd_version}
 %if (0%{?rhel} && 0%{?rhel} <= 7)
 BuildRequires:  pygpgme
 Requires:       pygpgme
+BuildRequires:  python-enum34
+Requires:       python-enum34
 %else
 BuildRequires:  python2-gpg
 Requires:       python2-gpg
+BuildRequires:  python2-enum34
+Requires:       python2-enum34
 %endif
 BuildRequires:  pyliblzma
 Requires:       pyliblzma
 Requires:       %{name}-data = %{version}-%{release}
-%if 0%{?fedora} || 0%{?centos}
+%if 0%{?fedora}
+Recommends:     deltarpm
+Recommends:     python2-unbound
+%endif
+%if 0%{?centos}
 Requires:       deltarpm
 %endif
 Requires:       python2-hawkey >= %{hawkey_version}
+Requires:       python2-libdnf >= %{hawkey_version}
 Requires:       python2-libcomps >= %{libcomps_version}
-Requires:       python-librepo >= %{librepo_version}
-BuildRequires:  libmodulemd >= %{libmodulemd_version}
-Requires:       libmodulemd >= %{libmodulemd_version}
-BuildRequires:  python2-smartcols >= %{python_smartcols_version}
-Requires:       python2-smartcols >= %{python_smartcols_version}
+Requires:       python2-libdnf
 %if 0%{?rhel} && 0%{?rhel} <= 7
 BuildRequires:  python-iniparse
 Requires:       python-iniparse
 BuildRequires:  rpm-python >= %{rpm_version}
 Requires:       rpm-python >= %{rpm_version}
-BuildRequires:  python-gobject-base
-Requires:       python-gobject-base
 %else
 BuildRequires:  python2-iniparse
 Requires:       python2-iniparse
 BuildRequires:  python2-rpm >= %{rpm_version}
 Requires:       python2-rpm >= %{rpm_version}
 Recommends:     rpm-plugin-systemd-inhibit
-BuildRequires:  python2-gobject-base
-Requires:       python2-gobject-base
 %endif
+Conflicts:      dnfdaemon < %{conflicts_dnfdaemon_version}
 
 %description -n python2-%{name}
 Python 2 interface to DNF.
@@ -215,32 +220,34 @@ Summary:        Python 3 interface to DNF
 %{?python_provide:%python_provide python3-%{name}}
 BuildRequires:  python3-devel
 BuildRequires:  python3-hawkey >= %{hawkey_version}
+BuildRequires:  python3-libdnf >= %{hawkey_version}
 BuildRequires:  python3-iniparse
 BuildRequires:  python3-libcomps >= %{libcomps_version}
-BuildRequires:  python3-librepo >= %{librepo_version}
+BuildRequires:  python3-libdnf
+BuildRequires:  libmodulemd >= %{libmodulemd_version}
+Requires:       libmodulemd >= %{libmodulemd_version}
 BuildRequires:  python3-nose
 BuildRequires:  python3-gpg
 Requires:       python3-gpg
 Requires:       %{name}-data = %{version}-%{release}
-%if 0%{?fedora} || 0%{?centos}
+%if 0%{?fedora}
+Recommends:     deltarpm
+%endif
+%if 0%{?centos}
 Requires:       deltarpm
 %endif
 Requires:       python3-hawkey >= %{hawkey_version}
+Requires:       python3-libdnf >= %{hawkey_version}
 Requires:       python3-iniparse
 Requires:       python3-libcomps >= %{libcomps_version}
-Requires:       python3-librepo >= %{librepo_version}
+Requires:       python3-libdnf
 BuildRequires:  python3-rpm >= %{rpm_version}
 Requires:       python3-rpm >= %{rpm_version}
+Recommends:     python3-unbound
 %if 0%{?rhel} && 0%{?rhel} <= 7
 Requires:       rpm-plugin-systemd-inhibit
 %else
 Recommends:     rpm-plugin-systemd-inhibit
-BuildRequires:  libmodulemd >= %{libmodulemd_version}
-Requires:       libmodulemd >= %{libmodulemd_version}
-BuildRequires:  python3-gobject-base
-Requires:       python3-gobject-base
-BuildRequires:  python3-smartcols >= %{python_smartcols_version}
-Requires:       python3-smartcols >= %{python_smartcols_version}
 %endif
 
 %description -n python3-%{name}
@@ -258,7 +265,7 @@ Systemd units that can periodically download package upgrades and apply them.
 
 
 %prep
-%autosetup -p1 -n %{name}-%{version}-modularity-6
+%autosetup -p1
 mkdir build-py2
 mkdir build-py3
 
@@ -266,7 +273,7 @@ mkdir build-py3
 %build
 %if %{with python2}
     pushd build-py2
-    %cmake .. -DPYTHON_DESIRED:str=2
+    %cmake .. -DPYTHON_DESIRED:FILEPATH=%{__python2}
     %make_build
     make doc-man
     popd
@@ -274,7 +281,7 @@ mkdir build-py3
 
 %if %{with python3}
     pushd build-py3
-    %cmake .. -DPYTHON_DESIRED:str=3
+    %cmake .. -DPYTHON_DESIRED:FILEPATH=%{__python3}
     %make_build
     make doc-man
     popd
@@ -296,15 +303,16 @@ mkdir build-py3
 
 %find_lang %{name}
 mkdir -p %{buildroot}%{confdir}/vars
+mkdir -p %{buildroot}%{confdir}/aliases.d
 mkdir -p %{buildroot}%{pluginconfpath}/
+mkdir -p %{buildroot}%{_sysconfdir}/%{name}/modules.d
+mkdir -p %{buildroot}%{_sysconfdir}/%{name}/modules.defaults.d
 %if %{with python2}
 mkdir -p %{buildroot}%{py2pluginpath}/
 %endif
 %if %{with python3}
 mkdir -p %{buildroot}%{py3pluginpath}/__pycache__/
 %endif
-mkdir -p %{buildroot}%{confdir}/modules.d
-mkdir -p %{buildroot}%{confdir}/modules.defaults.d
 ln -sr  %{buildroot}%{confdir}/%{name}.conf %{buildroot}%{_sysconfdir}/yum.conf
 mkdir -p %{buildroot}%{_localstatedir}/log/
 mkdir -p %{buildroot}%{_var}/cache/dnf/
@@ -325,6 +333,12 @@ ln -sr  %{buildroot}%{_bindir}/dnf-2 %{buildroot}%{_bindir}/yum
 %endif
 %endif
 rm -vf %{buildroot}%{_bindir}/dnf-automatic-*
+%if "%{yum_subpackage_name}" == "yum"
+mkdir -p %{buildroot}%{_sysconfdir}/yum
+ln -sr  %{buildroot}%{pluginconfpath} %{buildroot}%{_sysconfdir}/yum/pluginconf.d
+ln -sr  %{buildroot}%{confdir}/protected.d %{buildroot}%{_sysconfdir}/yum/protected.d
+ln -sr  %{buildroot}%{confdir}/vars %{buildroot}%{_sysconfdir}/yum/vars
+%endif
 
 
 %check
@@ -394,18 +408,19 @@ rm -vf %{buildroot}%{_bindir}/dnf-automatic-*
 %dir %{pluginconfpath}
 %dir %{confdir}/protected.d
 %dir %{confdir}/vars
+%dir %{confdir}/aliases.d
 %config(noreplace) %{confdir}/%{name}.conf
 %config(noreplace) %{confdir}/protected.d/%{name}.conf
 %config(noreplace) %{_sysconfdir}/logrotate.d/%{name}
-%ghost %{_localstatedir}/log/hawkey.log
-%ghost %{_localstatedir}/log/%{name}.log
-%ghost %{_localstatedir}/log/%{name}.librepo.log
-%ghost %{_localstatedir}/log/%{name}.rpm.log
-%ghost %{_localstatedir}/log/%{name}.plugin.log
-%ghost %{_sharedstatedir}/%{name}
-%ghost %{_sharedstatedir}/%{name}/groups.json
-%ghost %{_sharedstatedir}/%{name}/yumdb
-%ghost %{_sharedstatedir}/%{name}/history
+%ghost %attr(644,-,-) %{_localstatedir}/log/hawkey.log
+%ghost %attr(644,-,-) %{_localstatedir}/log/%{name}.log
+%ghost %attr(644,-,-) %{_localstatedir}/log/%{name}.librepo.log
+%ghost %attr(644,-,-) %{_localstatedir}/log/%{name}.rpm.log
+%ghost %attr(644,-,-) %{_localstatedir}/log/%{name}.plugin.log
+%ghost %attr(755,-,-) %dir %{_sharedstatedir}/%{name}
+%ghost %attr(644,-,-) %{_sharedstatedir}/%{name}/groups.json
+%ghost %attr(755,-,-) %dir %{_sharedstatedir}/%{name}/yumdb
+%ghost %attr(755,-,-) %dir %{_sharedstatedir}/%{name}/history
 %{_mandir}/man5/%{name}.conf.5*
 %{_tmpfilesdir}/%{name}.conf
 %{_sysconfdir}/libreport/events.d/collect_dnf.conf
@@ -413,9 +428,21 @@ rm -vf %{buildroot}%{_bindir}/dnf-automatic-*
 %files -n %{yum_subpackage_name}
 %if "%{yum_subpackage_name}" == "yum"
 %{_bindir}/yum
+%{_mandir}/man8/yum.8*
 %{_sysconfdir}/yum.conf
+%{_sysconfdir}/yum/pluginconf.d
+%{_sysconfdir}/yum/protected.d
+%{_sysconfdir}/yum/vars
 %{_mandir}/man5/yum.conf.5.*
 %{_mandir}/man8/yum.8*
+%{_mandir}/man8/yum-shell.8*
+%{_mandir}/man1/yum-aliases.1*
+%else
+%exclude %{_mandir}/man8/yum-shell.8*
+%exclude %{_mandir}/man1/yum-aliases.1*
+%exclude %{_sysconfdir}/yum/pluginconf.d
+%exclude %{_sysconfdir}/yum/protected.d
+%exclude %{_sysconfdir}/yum/vars
 %endif
 
 %if "%{yum_subpackage_name}" == "nextgen-yum4"
@@ -427,10 +454,15 @@ rm -vf %{buildroot}%{_bindir}/dnf-automatic-*
 %endif
 
 %if "%{yum_subpackage_name}" == "%{name}-yum"
-%{_sysconfdir}/yum.conf
 %{_bindir}/yum
-%{_mandir}/man5/yum.conf.5*
 %{_mandir}/man8/yum.8*
+%if 0%{?fedora} >= 30
+%{_sysconfdir}/yum.conf
+%{_mandir}/man5/yum.conf.5*
+%else
+%exclude %{_sysconfdir}/yum.conf
+%exclude %{_mandir}/man5/yum.conf.5*
+%endif
 %endif
 
 %if %{with python2}
@@ -469,6 +501,9 @@ rm -vf %{buildroot}%{_bindir}/dnf-automatic-*
 %endif
 
 %changelog
+* Tue Jan 08 2019 Daniel Mach <dmach@redhat.com> - 4.0.9.2-1
+- Update to 4.0.9.2
+
 * Thu Nov 08 2018 Jaroslav Mracek <jmracek@redhat.com> - 2.7.5-19
 - Backport patches for RHBZ#1643129 from upstream dnf-2-modularity
 

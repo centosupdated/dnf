@@ -1,12 +1,12 @@
 # default dependencies
-%global hawkey_version 0.22.5-3
+%global hawkey_version 0.35.1-5
 %global libcomps_version 0.1.8
 %global libmodulemd_version 1.4.0
 %global rpm_version 4.14.0
 
 # conflicts
-%global conflicts_dnf_plugins_core_version 4.0.2
-%global conflicts_dnf_plugins_extras_version 3.0.2
+%global conflicts_dnf_plugins_core_version 4.0.6
+%global conflicts_dnf_plugins_extras_version 4.0.4
 %global conflicts_dnfdaemon_version 0.3.19
 
 # override dependencies for rhel 7
@@ -37,19 +37,26 @@
 %bcond_without python2
 %endif
 
-# configurable name for the compat yum package
-%global yum_subpackage_name %{name}-yum
-
-# provide nextgen-yum4 on rhel <= 7 to avoid conflict with existing yum
+# YUM compat subpackage configuration
+#
+# level=full    -> deploy all compat symlinks (conflicts with yum < 4)
+# level=minimal -> deploy a subset of compat symlinks only
+#                  (no conflict with yum >= 3.4.3-505)*
+# level=preview -> minimal level with altered paths (no conflict with yum < 4)
+# *release 505 renamed /usr/bin/yum to /usr/bin/yum-deprecated
+%global yum_compat_level full
+%global yum_subpackage_name yum
+%if 0%{?fedora}
+    %global yum_compat_level minimal
+    %if 0%{?fedora} < 31
+        # Avoid name conflict with yum < 4
+        %global yum_subpackage_name %{name}-yum
+    %endif
+%endif
 %if 0%{?rhel} && 0%{?rhel} <= 7
+    %global yum_compat_level preview
     %global yum_subpackage_name nextgen-yum4
 %endif
-
-# provide yum on rhel >= 8, it replaces old yum
-%if 0%{?rhel} && 0%{?rhel} >= 8
-    %global yum_subpackage_name yum
-%endif
-
 
 # paths
 %global confdir %{_sysconfdir}/%{name}
@@ -72,33 +79,36 @@
 It supports RPMs, modules and comps groups & environments.
 
 Name:           dnf
-Version:        4.0.9.2
-Release:        5%{?dist}
+Version:        4.2.7
+Release:        6%{?dist}
 Summary:        %{pkg_summary}
 # For a breakdown of the licensing, see PACKAGE-LICENSING
 License:        GPLv2+ and GPLv2 and GPL
 URL:            https://github.com/rpm-software-management/dnf
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
-Patch0:         1293.patch
-Patch1:         0001-Add-best-as-default-behavior-RhBug16707761671683.patch
-Patch2:         0002-Add---nobest-option.patch
-Patch3:         0003-Correct-formatting-string-for-translation.patch
-Patch4:         0004-Enhance-help-message-for---nobest-option.patch
-Patch5:         0005-Fix-minor-problem-with-suggestion-printed-to-terminal.patch
-Patch6:         0006-Remove-_moduleContainer-attribute-from-sack.patch
-Patch7:         0007-Not-allow-direct-module-switch-RhBug1669491.patch
-Patch8:         0008-Document-the-new-behavior-of-module-enableinstall-commands.patch
+# Temporary patch to not fail on modular RPMs without modular metadata
+# until the infrastructure is ready
+Patch2:         0002-Update-localizations-from-zanata-RhBug1689982.patch
+Patch3:         0003-Accept-multiple-specs-in-repoquery-options-RhBug16678981656801.patch
+Patch4:         0004-Prevent-switching-modules-in-all-cases-RhBug1706215.patch
+Patch5:         0005-Change-synchronization-of-rpm-transaction-to-swdb-RhBug1737328.patch
+Patch6:         0006-Print-rpm-error-messages-during-transaction-RhBug1677199.patch
+Patch7:         0007-Report-missing-default-profile-as-an-error-RhBug16695271724564.patch
+Patch8:         0008-doc-Describe-a-behavior-when-plugin-is-removed-RhBug1700741.patch
+Patch9:         0009-Prevent-printing-empty-Error-Summary-RhBug-1690414.patch
+Patch10:        0010-Fix---setopt-and-repo-with-dots.patch
 
 BuildArch:      noarch
 BuildRequires:  cmake
 BuildRequires:  gettext
 # Documentation
-BuildRequires:  %{_bindir}/sphinx-build
 BuildRequires:  systemd
 BuildRequires:  bash-completion
 %if %{with python3}
+BuildRequires:  %{_bindir}/sphinx-build-3
 Requires:       python3-%{name} = %{version}-%{release}
 %else
+BuildRequires:  %{_bindir}/sphinx-build
 Requires:       python2-%{name} = %{version}-%{release}
 %endif
 %if 0%{?rhel} && 0%{?rhel} <= 7
@@ -157,8 +167,9 @@ Common data and configuration files for DNF
 Requires:       %{name} = %{version}-%{release}
 Summary:        %{pkg_summary}
 %if 0%{?fedora}
-%if 0%{?fedora} >= 30
-Conflicts:      yum
+%if 0%{?fedora} >= 31
+Provides:       %{name}-yum = %{version}-%{release}
+Obsoletes:      %{name}-yum < %{version}-%{release}
 %else
 Conflicts:      yum < 3.4.3-505
 %endif
@@ -190,25 +201,22 @@ Requires:       python2-gpg
 BuildRequires:  python2-enum34
 Requires:       python2-enum34
 %endif
-BuildRequires:  pyliblzma
-Requires:       pyliblzma
 Requires:       %{name}-data = %{version}-%{release}
 %if 0%{?fedora}
 Recommends:     deltarpm
 Recommends:     python2-unbound
+%endif
+%if 0%{?centos}
+Requires:       deltarpm
 %endif
 Requires:       python2-hawkey >= %{hawkey_version}
 Requires:       python2-libdnf >= %{hawkey_version}
 Requires:       python2-libcomps >= %{libcomps_version}
 Requires:       python2-libdnf
 %if 0%{?rhel} && 0%{?rhel} <= 7
-BuildRequires:  python-iniparse
-Requires:       python-iniparse
 BuildRequires:  rpm-python >= %{rpm_version}
 Requires:       rpm-python >= %{rpm_version}
 %else
-BuildRequires:  python2-iniparse
-Requires:       python2-iniparse
 BuildRequires:  python2-rpm >= %{rpm_version}
 Requires:       python2-rpm >= %{rpm_version}
 Recommends:     rpm-plugin-systemd-inhibit
@@ -217,7 +225,8 @@ Conflicts:      dnfdaemon < %{conflicts_dnfdaemon_version}
 
 %description -n python2-%{name}
 Python 2 interface to DNF.
-%endif  # %%{with python2}
+%endif
+# ^ %%{with python2}
 
 %if %{with python3}
 %package -n python3-%{name}
@@ -226,7 +235,6 @@ Summary:        Python 3 interface to DNF
 BuildRequires:  python3-devel
 BuildRequires:  python3-hawkey >= %{hawkey_version}
 BuildRequires:  python3-libdnf >= %{hawkey_version}
-BuildRequires:  python3-iniparse
 BuildRequires:  python3-libcomps >= %{libcomps_version}
 BuildRequires:  python3-libdnf
 BuildRequires:  libmodulemd >= %{libmodulemd_version}
@@ -238,9 +246,11 @@ Requires:       %{name}-data = %{version}-%{release}
 %if 0%{?fedora}
 Recommends:     deltarpm
 %endif
+%if 0%{?centos}
+Requires:       deltarpm
+%endif
 Requires:       python3-hawkey >= %{hawkey_version}
 Requires:       python3-libdnf >= %{hawkey_version}
-Requires:       python3-iniparse
 Requires:       python3-libcomps >= %{libcomps_version}
 Requires:       python3-libdnf
 BuildRequires:  python3-rpm >= %{rpm_version}
@@ -315,18 +325,24 @@ mkdir -p %{buildroot}%{py2pluginpath}/
 %if %{with python3}
 mkdir -p %{buildroot}%{py3pluginpath}/__pycache__/
 %endif
-ln -sr  %{buildroot}%{confdir}/%{name}.conf %{buildroot}%{_sysconfdir}/yum.conf
 mkdir -p %{buildroot}%{_localstatedir}/log/
 mkdir -p %{buildroot}%{_var}/cache/dnf/
 touch %{buildroot}%{_localstatedir}/log/%{name}.log
 %if %{with python3}
 ln -sr %{buildroot}%{_bindir}/dnf-3 %{buildroot}%{_bindir}/dnf
 mv %{buildroot}%{_bindir}/dnf-automatic-3 %{buildroot}%{_bindir}/dnf-automatic
-ln -sr  %{buildroot}%{_bindir}/dnf-3 %{buildroot}%{_bindir}/yum
 %else
 ln -sr %{buildroot}%{_bindir}/dnf-2 %{buildroot}%{_bindir}/dnf
 mv %{buildroot}%{_bindir}/dnf-automatic-2 %{buildroot}%{_bindir}/dnf-automatic
-%if 0%{?rhel} && 0%{?rhel} <= 7
+%endif
+rm -vf %{buildroot}%{_bindir}/dnf-automatic-*
+
+# YUM compat layer
+ln -sr  %{buildroot}%{confdir}/%{name}.conf %{buildroot}%{_sysconfdir}/yum.conf
+%if %{with python3}
+ln -sr  %{buildroot}%{_bindir}/dnf-3 %{buildroot}%{_bindir}/yum
+%else
+%if "%{yum_compat_level}" == "preview"
 ln -sr  %{buildroot}%{_bindir}/dnf-2 %{buildroot}%{_bindir}/yum4
 ln -sr  %{buildroot}%{_mandir}/man8/dnf.8.gz %{buildroot}%{_mandir}/man8/yum4.8.gz
 rm -f %{buildroot}%{_mandir}/man8/yum.8.gz
@@ -334,8 +350,7 @@ rm -f %{buildroot}%{_mandir}/man8/yum.8.gz
 ln -sr  %{buildroot}%{_bindir}/dnf-2 %{buildroot}%{_bindir}/yum
 %endif
 %endif
-rm -vf %{buildroot}%{_bindir}/dnf-automatic-*
-%if "%{yum_subpackage_name}" == "yum"
+%if "%{yum_compat_level}" == "full"
 mkdir -p %{buildroot}%{_sysconfdir}/yum
 ln -sr  %{buildroot}%{pluginconfpath} %{buildroot}%{_sysconfdir}/yum/pluginconf.d
 ln -sr  %{buildroot}%{confdir}/protected.d %{buildroot}%{_sysconfdir}/yum/protected.d
@@ -397,6 +412,7 @@ ln -sr  %{buildroot}%{confdir}/vars %{buildroot}%{_sysconfdir}/yum/vars
 %endif
 %{_mandir}/man8/%{name}.8*
 %{_mandir}/man8/yum2dnf.8*
+%{_mandir}/man7/dnf.modularity.7*
 %{_unitdir}/%{name}-makecache.service
 %{_unitdir}/%{name}-makecache.timer
 %{_var}/cache/%{name}/
@@ -411,6 +427,7 @@ ln -sr  %{buildroot}%{confdir}/vars %{buildroot}%{_sysconfdir}/yum/vars
 %dir %{confdir}/protected.d
 %dir %{confdir}/vars
 %dir %{confdir}/aliases.d
+%exclude %{confdir}/aliases.d/zypper.conf
 %config(noreplace) %{confdir}/%{name}.conf
 %config(noreplace) %{confdir}/protected.d/%{name}.conf
 %config(noreplace) %{_sysconfdir}/logrotate.d/%{name}
@@ -428,43 +445,37 @@ ln -sr  %{buildroot}%{confdir}/vars %{buildroot}%{_sysconfdir}/yum/vars
 %{_sysconfdir}/libreport/events.d/collect_dnf.conf
 
 %files -n %{yum_subpackage_name}
-%if "%{yum_subpackage_name}" == "yum"
+%if "%{yum_compat_level}" == "full"
 %{_bindir}/yum
-%{_mandir}/man8/yum.8*
 %{_sysconfdir}/yum.conf
 %{_sysconfdir}/yum/pluginconf.d
 %{_sysconfdir}/yum/protected.d
 %{_sysconfdir}/yum/vars
-%{_mandir}/man5/yum.conf.5.*
 %{_mandir}/man8/yum.8*
+%{_mandir}/man5/yum.conf.5.*
 %{_mandir}/man8/yum-shell.8*
 %{_mandir}/man1/yum-aliases.1*
+%config(noreplace) %{confdir}/protected.d/yum.conf
 %else
-%exclude %{_mandir}/man8/yum-shell.8*
-%exclude %{_mandir}/man1/yum-aliases.1*
+%exclude %{_sysconfdir}/yum.conf
 %exclude %{_sysconfdir}/yum/pluginconf.d
 %exclude %{_sysconfdir}/yum/protected.d
 %exclude %{_sysconfdir}/yum/vars
-%endif
-
-%if "%{yum_subpackage_name}" == "nextgen-yum4"
-%{_bindir}/yum4
-%{_mandir}/man8/yum4.8*
-%exclude %{_sysconfdir}/yum.conf
+%exclude %{confdir}/protected.d/yum.conf
 %exclude %{_mandir}/man5/yum.conf.5.*
-%exclude %{_mandir}/man8/yum.8*
+%exclude %{_mandir}/man8/yum-shell.8*
+%exclude %{_mandir}/man1/yum-aliases.1*
 %endif
 
-%if "%{yum_subpackage_name}" == "%{name}-yum"
+%if "%{yum_compat_level}" == "minimal"
 %{_bindir}/yum
 %{_mandir}/man8/yum.8*
-%if 0%{?fedora} >= 30
-%{_sysconfdir}/yum.conf
-%{_mandir}/man5/yum.conf.5*
-%else
-%exclude %{_sysconfdir}/yum.conf
-%exclude %{_mandir}/man5/yum.conf.5*
 %endif
+
+%if "%{yum_compat_level}" == "preview"
+%{_bindir}/yum4
+%{_mandir}/man8/yum4.8*
+%exclude %{_mandir}/man8/yum.8*
 %endif
 
 %if %{with python2}
@@ -487,7 +498,7 @@ ln -sr  %{buildroot}%{confdir}/vars %{buildroot}%{_sysconfdir}/yum/vars
 %files automatic
 %{_bindir}/%{name}-automatic
 %config(noreplace) %{confdir}/automatic.conf
-%{_mandir}/man8/%{name}.automatic.8*
+%{_mandir}/man8/%{name}-automatic.8*
 %{_unitdir}/%{name}-automatic.service
 %{_unitdir}/%{name}-automatic.timer
 %{_unitdir}/%{name}-automatic-notifyonly.service
@@ -503,8 +514,78 @@ ln -sr  %{buildroot}%{confdir}/vars %{buildroot}%{_sysconfdir}/yum/vars
 %endif
 
 %changelog
-* Mon May 13 2019 Johnny Hughes <johnny@centos.org>
-- Manual CentOS Debranding
+* Fri Sep 03 2019 Jaroslav Mracek <jmracek@redhat.com> - 4.2.7-6
+- Remove patch to not fail when installing modular RPMs without modular metadata
+
+* Fri Aug 30 2019 Pavla Kratochvilova <pkratoch@redhat.com> - 4.2.7-5
+- Fix: --setopt and repo with dots (RhBug:1746349)
+
+* Wed Aug 14 2019 Pavla Kratochvilova <pkratoch@redhat.com> - 4.2.7-4
+- Prevent printing empty Error Summary (RhBug:1690414)
+
+* Tue Aug 06 2019 Pavla Kratochvilova <pkratoch@redhat.com> - 4.2.7-3
+- Update localizations from zanata (RhBug:1689982)
+- Accept multiple specs in repoquery options (RhBug:1667898,1656801)
+- Prevent switching modules in all cases (RhBug:1706215)
+- Change synchronization of rpm transaction to swdb (RhBug:1737328)
+- Print rpm error messages during transaction (RhBug:1677199)
+- Report missing default profile as an error (RhBug:1669527,1724564)
+- Describe a behavior when plugin is removed (RhBug:1700741)
+
+* Thu Jul 04 2019 Pavla Kratochvilova <pkratoch@redhat.com> - 4.2.7-2
+- Add patch to not fail when installing modular RPMs without modular metadata
+
+* Tue Jun 11 2019 Pavla Kratochvilova <pkratoch@redhat.com> - 4.2.7-1
+- Update to 4.2.7
+- Fix package reinstalls during yum module remove (RhBug:1700529)
+- Fail when "-c" option is given nonexistent file (RhBug:1512457)
+- Reuse empty lock file instead of stopping dnf (RhBug:1581824)
+- Propagate comps 'default' value correctly (RhBug:1674562)
+- Better search of provides in /(s)bin/ (RhBug:1657993)
+- Add detection for armv7hcnl (RhBug:1691430)
+- Fix group install/upgrade when group is not available (RhBug:1707624)
+- Report not matching plugins when using --enableplugin/--disableplugin
+  (RhBug:1673289) (RhBug:1467304)
+- Add support of modular FailSafe (RhBug:1623128)
+- Replace logrotate with build-in log rotation for dnf.log and dnf.rpm.log
+  (RhBug:1702690)
+
+* Mon May 13 2019 Pavla Kratochvilova <pkratoch@redhat.com> - 4.2.6-1
+- Update to 4.2.6
+- Use improved config parser that preserves order of data
+- Follow RPM security policy for package verification
+- Update modules regardless of installed profiles
+- [conf] Use environment variables prefixed with DNF_VAR_
+- Allow adjustment of repo from --repofrompath (RhBug:1689591)
+- Allow globs in setopt in repoid part
+- Add command abbreviations (RhBug:1634232)
+- Installroot now requires absolute path
+- librepo: Turn on debug logging only if debuglevel is greater than 2 (RhBug:1355764,1580022)
+- Document cachedir option (RhBug:1691365)
+- Enhance documentation - API examples
+- Enhance documentation of --whatdepends option (RhBug:1687070)
+- Update documentation: implemented plugins; options; deprecated commands (RhBug:1670835,1673278)
+- [doc] Add info of relation update_cache with fill_sack (RhBug:1658694)
+- Rename man page from dnf.automatic to dnf-automatic to match command name
+- Fix alias list command (RhBug:1666325)
+- Fix behavior  of ``--bz`` option when specifying more values
+- Add protection of yum package (RhBug:1639363)
+- Fix ``list --showduplicates`` (RhBug:1655605)
+- Retain order of headers in search results (RhBug:1613860)
+- Solve traceback with the "dnf install @module" (RhBug:1688823)
+- Fix multilib obsoletes (RhBug:1672947)
+- Do not remove group package if other packages depend on it
+- Remove duplicates from "dnf list" and "dnf info" outputs
+- Fix the installation of completion_helper.py
+- Fix formatting of message about free space required
+- Fix installation failiure when duplicit RPMs are specified (RhBug:1687286)
+- Fix issues with terminal hangs when attempting bash completion (RhBug:1702854)
+- Allow plugins to terminate dnf (RhBug:1701807)
+- [provides] Enhanced detecting of file provides (RhBug:1702621)
+- [provides] Sort the output packages alphabetically
+
+* Mon Apr 08 2019 Pavla Kratochvilova <pkratoch@redhat.com> - 4.0.9.2-6
+- Backport patch to unify --help with man for module-spec (RhBug:1678689)
 
 * Thu Feb 14 2019 Jaroslav Mracek <jmracek@redhat.com> - 4.0.9.2-5
 - Backport patch to not allow direct module switch

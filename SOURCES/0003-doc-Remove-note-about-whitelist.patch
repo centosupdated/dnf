@@ -1,0 +1,32 @@
+From 3c473306e5e1b630a3030791fb1ef7ea0c0cd823 Mon Sep 17 00:00:00 2001
+From: Michal Domonkos <mdomonko@redhat.com>
+Date: Tue, 26 Nov 2019 13:22:15 +0100
+Subject: [PATCH] [doc] Remove note about whitelist
+
+The whitelist mechanism has been recently removed from libdnf.
+
+Closes: #1543
+Approved by: Conan-Kudo
+---
+ doc/conf_ref.rst | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/doc/conf_ref.rst b/doc/conf_ref.rst
+index d3ea11d..cb95e47 100644
+--- a/doc/conf_ref.rst
++++ b/doc/conf_ref.rst
+@@ -806,11 +806,6 @@ configuration.
+ 
+         libdnf (Fedora 31; server; Linux.x86_64)
+ 
+-    To avoid leaking identifiable data, the variant in the above string will be
+-    replaced by "generic" if the value is not an official Fedora variant.
+-    Likewise, the whole OS part (enclosed in parenthesis) will be omitted if
+-    this is a non-Fedora system.
+-
+ =================
+ Types of Options
+ =================
+--
+libgit2 0.28.2
+

@@ -2,7 +2,7 @@
 %global hawkey_version 0.39.1
 %global libcomps_version 0.1.8
 %global libmodulemd_version 1.4.0
-%global rpm_version 4.14.0
+%global rpm_version 4.14.2-35
 
 # conflicts
 %global conflicts_dnf_plugins_core_version 4.0.12
@@ -82,7 +82,7 @@ It supports RPMs, modules and comps groups & environments.
 
 Name:           dnf
 Version:        4.2.17
-Release:        3%{?dist}
+Release:        6%{?dist}
 Summary:        %{pkg_summary}
 # For a breakdown of the licensing, see PACKAGE-LICENSING
 License:        GPLv2+ and GPLv2 and GPL
@@ -92,6 +92,19 @@ Patch1:         0001-Do-a-substitution-of-variables-in-repo_id-RhBug1748841.patc
 Patch2:         0002-Fix-and-document-order-of-config-files-in-aliasesd-RhBug1680489.patch
 Patch3:         0003-doc-Remove-note-about-whitelist.patch
 Patch4:         0004-Fix-detection-of-the-latest-module-RhBug1781769.patch
+Patch5:         0005-Unify-downgrade-exit-codes-with-upgrade-RhBug1759847.patch
+Patch6:         0006-Restore-functionality-of-remove-oldinstallonly.patch
+Patch7:         0007-Shell-restriction-with-local-packages.patch
+Patch8:         0008-Improve-help-for-dnf-module-command-RhBug1758447.patch
+Patch9:         0009-Fix-alias-processing-with-backslash-escaping-RhBug1680482.patch
+Patch10:        0010-Honor-priority-with-check-update-RhBug1769466.patch
+Patch11:        0011-Better-descriptions-for-infinite-aliases-recursion-RhBug1680488.patch
+Patch12:        0012-doc-Explain-the-backslash-notation-also-near-the-example-RhBug1680482.patch
+Patch13:        0013-Update-translations-from-zanata-RhBug-1754959.patch
+Patch14:        0014-Sort-packages-in-transaction-output-by-nevra-RhBug-1773436.patch
+Patch15:        0015-Add-support-of-commandline-packages-by-repoquery-RhBug-1784148.patch
+Patch16:        0016-Documentation-changes-RhBug-1786072.patch
+Patch17:        0017-New-API-function-for-setting-loggers-RhBug-1788212.patch
 
 BuildArch:      noarch
 BuildRequires:  cmake
@@ -200,6 +213,9 @@ Requires:       %{name}-data = %{version}-%{release}
 Recommends:     deltarpm
 Recommends:     python2-unbound
 %endif
+%if 0%{?centos}
+Requires:       deltarpm
+%endif
 Requires:       python2-hawkey >= %{hawkey_version}
 Requires:       python2-libdnf >= %{hawkey_version}
 Requires:       python2-libcomps >= %{libcomps_version}
@@ -236,6 +252,9 @@ Requires:       python3-gpg
 Requires:       %{name}-data = %{version}-%{release}
 %if 0%{?fedora}
 Recommends:     deltarpm
+%endif
+%if 0%{?centos}
+Requires:       deltarpm
 %endif
 Requires:       python3-hawkey >= %{hawkey_version}
 Requires:       python3-libdnf >= %{hawkey_version}
@@ -509,6 +528,25 @@ ln -sr  %{buildroot}%{confdir}/vars %{buildroot}%{_sysconfdir}/yum/vars
 %endif
 
 %changelog
+* Tue Feb 18 2020 Ales Matej <amatej@redhat.com> - 4.2.17-6
+- Sort packages in transaction output by nevra (RhBug:1773436)
+- Add support of commandline packages by repoquery (RhBug:1784148)
+- [doc] Document that the include option was removed (RhBug:1786072)
+- New API function for setting loggers (RhBug:1788212)
+
+* Fri Jan 31 2020 Marek Blaha <mblaha@redhat.com> - 4.2.17-5
+- [translations] Update translations from zanata (RhBug:1754959)
+
+* Mon Jan 13 2020 Ales Matej <amatej@redhat.com> - 4.2.17-4
+- Fix alias processing with '\' escaping (RhBug:1680482)
+- [doc] Explain the backslash notation also near the example (RhBug:1680482)
+- Better descriptions for infinite aliases recursion (RhBug:1680488)
+- Improve help for 'dnf module' command (RhBug:1758447)
+- Unify downgrade exit codes with upgrade (RhBug:1759847)
+- Honor priority with check-update (RhBug:1769466)
+- Add shell restriction with local packages (RhBug:1773483)
+- Restore functionality of remove --oldinstallonly (RhBug:1774670)
+
 * Thu Dec 12 2019 Pavla Kratochvilova <pkratoch@redhat.com> - 4.2.17-3
 - Do a substitution of variables in repo_id (RhBug:1748841)
 - Respect order of config files in aliases.d (RhBug:1680489)

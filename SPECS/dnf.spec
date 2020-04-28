@@ -1,11 +1,11 @@
 # default dependencies
-%global hawkey_version 0.35.1-9
+%global hawkey_version 0.39.1
 %global libcomps_version 0.1.8
 %global libmodulemd_version 1.4.0
-%global rpm_version 4.14.0
+%global rpm_version 4.14.2-35
 
 # conflicts
-%global conflicts_dnf_plugins_core_version 4.0.6
+%global conflicts_dnf_plugins_core_version 4.0.12
 %global conflicts_dnf_plugins_extras_version 4.0.4
 %global conflicts_dnfdaemon_version 0.3.19
 
@@ -47,6 +47,8 @@
 %global yum_compat_level full
 %global yum_subpackage_name yum
 %if 0%{?fedora}
+    # Avoid file conflict with yum < 4 in all Fedoras
+    # It can be resolved by pretrans scriptlet but they are not recommended in Fedora
     %global yum_compat_level minimal
     %if 0%{?fedora} < 31
         # Avoid name conflict with yum < 4
@@ -79,25 +81,30 @@
 It supports RPMs, modules and comps groups & environments.
 
 Name:           dnf
-Version:        4.2.7
-Release:        7%{?dist}
+Version:        4.2.17
+Release:        6%{?dist}
 Summary:        %{pkg_summary}
 # For a breakdown of the licensing, see PACKAGE-LICENSING
 License:        GPLv2+ and GPLv2 and GPL
 URL:            https://github.com/rpm-software-management/dnf
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
-# Temporary patch to not fail on modular RPMs without modular metadata
-# until the infrastructure is ready
-Patch2:         0002-Update-localizations-from-zanata-RhBug1689982.patch
-Patch3:         0003-Accept-multiple-specs-in-repoquery-options-RhBug16678981656801.patch
-Patch4:         0004-Prevent-switching-modules-in-all-cases-RhBug1706215.patch
-Patch5:         0005-Change-synchronization-of-rpm-transaction-to-swdb-RhBug1737328.patch
-Patch6:         0006-Print-rpm-error-messages-during-transaction-RhBug1677199.patch
-Patch7:         0007-Report-missing-default-profile-as-an-error-RhBug16695271724564.patch
-Patch8:         0008-doc-Describe-a-behavior-when-plugin-is-removed-RhBug1700741.patch
-Patch9:         0009-Prevent-printing-empty-Error-Summary-RhBug-1690414.patch
-Patch10:        0010-Fix---setopt-and-repo-with-dots.patch
-Patch11:        0011-Keep-installed-packages-in-upgrade-job-RhBug172825216442411741381.patch
+Patch1:         0001-Do-a-substitution-of-variables-in-repo_id-RhBug1748841.patch
+Patch2:         0002-Fix-and-document-order-of-config-files-in-aliasesd-RhBug1680489.patch
+Patch3:         0003-doc-Remove-note-about-whitelist.patch
+Patch4:         0004-Fix-detection-of-the-latest-module-RhBug1781769.patch
+Patch5:         0005-Unify-downgrade-exit-codes-with-upgrade-RhBug1759847.patch
+Patch6:         0006-Restore-functionality-of-remove-oldinstallonly.patch
+Patch7:         0007-Shell-restriction-with-local-packages.patch
+Patch8:         0008-Improve-help-for-dnf-module-command-RhBug1758447.patch
+Patch9:         0009-Fix-alias-processing-with-backslash-escaping-RhBug1680482.patch
+Patch10:        0010-Honor-priority-with-check-update-RhBug1769466.patch
+Patch11:        0011-Better-descriptions-for-infinite-aliases-recursion-RhBug1680488.patch
+Patch12:        0012-doc-Explain-the-backslash-notation-also-near-the-example-RhBug1680482.patch
+Patch13:        0013-Update-translations-from-zanata-RhBug-1754959.patch
+Patch14:        0014-Sort-packages-in-transaction-output-by-nevra-RhBug-1773436.patch
+Patch15:        0015-Add-support-of-commandline-packages-by-repoquery-RhBug-1784148.patch
+Patch16:        0016-Documentation-changes-RhBug-1786072.patch
+Patch17:        0017-New-API-function-for-setting-loggers-RhBug-1788212.patch
 
 BuildArch:      noarch
 BuildRequires:  cmake
@@ -123,7 +130,6 @@ Recommends:     (python2-dbus if NetworkManager)
 %endif
 Recommends:     (%{_bindir}/sqlite3 if bash-completion)
 %endif
-%{?systemd_requires}
 Provides:       dnf-command(alias)
 Provides:       dnf-command(autoremove)
 Provides:       dnf-command(check-update)
@@ -170,7 +176,7 @@ Summary:        %{pkg_summary}
 %if 0%{?fedora}
 %if 0%{?fedora} >= 31
 Provides:       %{name}-yum = %{version}-%{release}
-Obsoletes:      %{name}-yum < %{version}-%{release}
+Obsoletes:      %{name}-yum < 5
 %else
 Conflicts:      yum < 3.4.3-505
 %endif
@@ -206,6 +212,9 @@ Requires:       %{name}-data = %{version}-%{release}
 %if 0%{?fedora}
 Recommends:     deltarpm
 Recommends:     python2-unbound
+%endif
+%if 0%{?centos}
+Requires:       deltarpm
 %endif
 Requires:       python2-hawkey >= %{hawkey_version}
 Requires:       python2-libdnf >= %{hawkey_version}
@@ -243,6 +252,9 @@ Requires:       python3-gpg
 Requires:       %{name}-data = %{version}-%{release}
 %if 0%{?fedora}
 Recommends:     deltarpm
+%endif
+%if 0%{?centos}
+Requires:       deltarpm
 %endif
 Requires:       python3-hawkey >= %{hawkey_version}
 Requires:       python3-libdnf >= %{hawkey_version}
@@ -331,6 +343,13 @@ ln -sr %{buildroot}%{_bindir}/dnf-2 %{buildroot}%{_bindir}/dnf
 mv %{buildroot}%{_bindir}/dnf-automatic-2 %{buildroot}%{_bindir}/dnf-automatic
 %endif
 rm -vf %{buildroot}%{_bindir}/dnf-automatic-*
+
+# Strict conf distribution
+%if 0%{?rhel}
+mv -f %{buildroot}%{confdir}/%{name}-strict.conf %{buildroot}%{confdir}/%{name}.conf
+%else
+rm -vf %{buildroot}%{confdir}/%{name}-strict.conf
+%endif
 
 # YUM compat layer
 ln -sr  %{buildroot}%{confdir}/%{name}.conf %{buildroot}%{_sysconfdir}/yum.conf
@@ -509,6 +528,89 @@ ln -sr  %{buildroot}%{confdir}/vars %{buildroot}%{_sysconfdir}/yum/vars
 %endif
 
 %changelog
+* Tue Feb 18 2020 Ales Matej <amatej@redhat.com> - 4.2.17-6
+- Sort packages in transaction output by nevra (RhBug:1773436)
+- Add support of commandline packages by repoquery (RhBug:1784148)
+- [doc] Document that the include option was removed (RhBug:1786072)
+- New API function for setting loggers (RhBug:1788212)
+
+* Fri Jan 31 2020 Marek Blaha <mblaha@redhat.com> - 4.2.17-5
+- [translations] Update translations from zanata (RhBug:1754959)
+
+* Mon Jan 13 2020 Ales Matej <amatej@redhat.com> - 4.2.17-4
+- Fix alias processing with '\' escaping (RhBug:1680482)
+- [doc] Explain the backslash notation also near the example (RhBug:1680482)
+- Better descriptions for infinite aliases recursion (RhBug:1680488)
+- Improve help for 'dnf module' command (RhBug:1758447)
+- Unify downgrade exit codes with upgrade (RhBug:1759847)
+- Honor priority with check-update (RhBug:1769466)
+- Add shell restriction with local packages (RhBug:1773483)
+- Restore functionality of remove --oldinstallonly (RhBug:1774670)
+
+* Thu Dec 12 2019 Pavla Kratochvilova <pkratoch@redhat.com> - 4.2.17-3
+- Do a substitution of variables in repo_id (RhBug:1748841)
+- Respect order of config files in aliases.d (RhBug:1680489)
+- [doc] Remove note about user-agent whitelist (RhBug:1777255)
+- Fix detection of the latest module (RhBug:1781769)
+
+* Mon Nov 25 2019 Ales Matej <amatej@redhat.com> - 4.2.17-2
+- Update to 4.2.17
+- Enable versionlock for check-update command (RhBug:1750620)
+- Add error message when no active modules matched (RhBug:1696204)
+- Log mirror failures as warning when repo load fails (RhBug:1713627)
+- dnf-automatic: Change all systemd timers to a fixed time of day (RhBug:1754609)
+- DNF can use config from the remote location (RhBug:1721091)
+- [doc] update reference to plugin documentation (RhBug:1706386)
+- [yum compatibility] Report all packages in repoinfo
+- [doc] Add definition of active/inactive module stream
+- repoquery: Add a switch to disable modular excludes
+- Report more informative messages when no match for argument (RhBug:1709563)
+- [doc] Add description of excludes in dnf
+- Report more descriptive message when removed package is excluded
+- Add module repoquery command
+- Fix assumptions about ARMv8 and the way the rpm features work (RhBug:1691430)
+- Add Requires information into module info commands
+- Enhance inheritance of transaction reasons (RhBug:1672618,1769788)
+
+* Wed Nov 13 2019 Ales Matej <amatej@redhat.com> - 4.2.16-1
+- Update to 4.2.16
+- Fix downloading local packages into destdir (RhBug:1727137)
+- Report skipped packages with identical nevra only once (RhBug:1643109)
+- Restore functionality of dnf remove --duplicates (RhBug:1674296)
+- Improve API documentation
+- Document NEVRA parsing in the man page
+- Do not wrap output when no terminal (RhBug:1577889)
+- Allow to ship alternative dnf.conf (RhBug:1752249)
+- Don't check if repo is expired if it doesn't have loaded metadata (RhBug:1745170)
+- Remove duplicate entries from "dnf search" output (RhBug:1742926)
+- Set default value of repo name attribute to repo id (RhBug:1669711)
+- Allow searching in disabled modules using "dnf module provides" (RhBug:1629667)
+- Group install takes obsoletes into account (RhBug:1761137)
+- Improve handling of vars
+- Do not load metadata for repolist commands (RhBug:1697472,1713055,1728894)
+- Fix messages for starting and failing scriptlets (RhBug:1724779)
+- Don't show older install-only pkgs updates in updateinfo (RhBug:1649383,1728004)
+- Add --ids option to the group command (RhBug:1706382)
+- Add --with_cve and --with_bz options to the updateinfo command (RhBug:1750528)
+
+* Tue Oct 22 2019 Ales Matej <amatej@redhat.com> - 4.2.11-1
+- Update to 4.2.11
+- Improve modularity documentation (RhBug:1730162,1730162,1730807,1734081)
+- Fix detection whether system is running on battery (used by metadata caching timer) (RhBug:1498680)
+- New repoquery queryformat: %{reason}
+- Print rpm errors during test transaction (RhBug:1730348) 
+- Fix incorrectly marked profile and stream after failed rpm transaction check (RhBug:1719679)
+- Show transaction errors inside dnf shell (RhBug:1743644)
+- dnf-automatic now respects versionlock excludes (RhBug:1746562)
+- [doc] Add user_agent and countme options
+- [history] Don't store failed transactions as succeeded
+- [history] Do not require root for informative commands
+- [dnssec] Fix UnicodeWarning when using new rpm (RhBug:1699650)
+- Apply excludes before modular excludes (RhBug:1709453)
+- Improve help for command line arguments (RhBug:1659328)
+- Add new modular API method ModuleBase.get_modules
+- Mark features used by ansible, anaconda and subscription-manager as an API
+
 * Mon Oct 21 2019 Pavla Kratochvilova <pkratoch@redhat.com> - 4.2.7-7
 - Prevent reinstalling modified packages with same NEVRA (RhBug:1728252,1644241,1760825)
 

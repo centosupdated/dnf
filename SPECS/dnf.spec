@@ -1,5 +1,5 @@
 # default dependencies
-%global hawkey_version 0.39.1
+%global hawkey_version 0.39.1-6
 %global libcomps_version 0.1.8
 %global libmodulemd_version 1.4.0
 %global rpm_version 4.14.2-35
@@ -82,7 +82,7 @@ It supports RPMs, modules and comps groups & environments.
 
 Name:           dnf
 Version:        4.2.17
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        %{pkg_summary}
 # For a breakdown of the licensing, see PACKAGE-LICENSING
 License:        GPLv2+ and GPLv2 and GPL
@@ -105,6 +105,7 @@ Patch14:        0014-Sort-packages-in-transaction-output-by-nevra-RhBug-1773436.
 Patch15:        0015-Add-support-of-commandline-packages-by-repoquery-RhBug-1784148.patch
 Patch16:        0016-Documentation-changes-RhBug-1786072.patch
 Patch17:        0017-New-API-function-for-setting-loggers-RhBug-1788212.patch
+Patch18:        0018-repoquery-fix-rich-deps-matching-by-using-provide-expansion-from-libdn-RhBug-1819172.patch
 
 BuildArch:      noarch
 BuildRequires:  cmake
@@ -213,6 +214,9 @@ Requires:       %{name}-data = %{version}-%{release}
 Recommends:     deltarpm
 Recommends:     python2-unbound
 %endif
+%if 0%{?centos}
+Requires:       deltarpm
+%endif
 Requires:       python2-hawkey >= %{hawkey_version}
 Requires:       python2-libdnf >= %{hawkey_version}
 Requires:       python2-libcomps >= %{libcomps_version}
@@ -249,6 +253,9 @@ Requires:       python3-gpg
 Requires:       %{name}-data = %{version}-%{release}
 %if 0%{?fedora}
 Recommends:     deltarpm
+%endif
+%if 0%{?centos}
+Requires:       deltarpm
 %endif
 Requires:       python3-hawkey >= %{hawkey_version}
 Requires:       python3-libdnf >= %{hawkey_version}
@@ -522,6 +529,9 @@ ln -sr  %{buildroot}%{confdir}/vars %{buildroot}%{_sysconfdir}/yum/vars
 %endif
 
 %changelog
+* Wed May 06 2020 Nicola Sella <nsella@redhat.com> - 4.2.17-7
+- repoquery: fix rich deps matching by using provide expansion from libdnf (RhBug:1819172)
+
 * Tue Feb 18 2020 Ales Matej <amatej@redhat.com> - 4.2.17-6
 - Sort packages in transaction output by nevra (RhBug:1773436)
 - Add support of commandline packages by repoquery (RhBug:1784148)

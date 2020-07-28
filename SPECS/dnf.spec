@@ -1,5 +1,5 @@
 # default dependencies
-%global hawkey_version 0.48.0
+%global hawkey_version 0.48.0-3
 %global libcomps_version 0.1.8
 %global libmodulemd_version 1.4.0
 %global rpm_version 4.14.2-35
@@ -82,13 +82,15 @@ It supports RPMs, modules and comps groups & environments.
 
 Name:           dnf
 Version:        4.2.23
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        %{pkg_summary}
 # For a breakdown of the licensing, see PACKAGE-LICENSING
 License:        GPLv2+ and GPLv2 and GPL
 URL:            https://github.com/rpm-software-management/dnf
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
 Patch1:         0001-Handle-empty-comps-group-name-RhBug1826198.patch
+Patch2:         0002-Add-logfilelevel-configuration-RhBug-1802074.patch
+Patch3:         0003-Enhance-repo-variables-documentation-RhBug-1848161-1848615.patch
 
 BuildArch:      noarch
 BuildRequires:  cmake
@@ -508,6 +510,10 @@ ln -sr  %{buildroot}%{confdir}/vars %{buildroot}%{_sysconfdir}/yum/vars
 %endif
 
 %changelog
+* Fri Jul 17 2020 Nicola Sella <nsella@redhat.com> - 4.2.23-3
+- Add logfilelevel configuration (RhBug:1802074)
+- [doc] Enhance repo variables documentation (RhBug:1848161,1848615)
+
 * Wed Jun 10 2020 Ales Matej <amatej@redhat.com> - 4.2.23-2
 - Handle empty comps group name (RhBug:1826198) 
 

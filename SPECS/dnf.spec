@@ -1,5 +1,5 @@
 # default dependencies
-%global hawkey_version 0.48.0-3
+%global hawkey_version 0.55.0
 %global libcomps_version 0.1.8
 %global libmodulemd_version 1.4.0
 %global rpm_version 4.14.2-35
@@ -81,17 +81,17 @@
 It supports RPMs, modules and comps groups & environments.
 
 Name:           dnf
-Version:        4.2.23
-Release:        4%{?dist}
+Version:        4.4.2
+Release:        2%{?dist}
 Summary:        %{pkg_summary}
 # For a breakdown of the licensing, see PACKAGE-LICENSING
 License:        GPLv2+ and GPLv2 and GPL
 URL:            https://github.com/rpm-software-management/dnf
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
-Patch1:         0001-Handle-empty-comps-group-name-RhBug1826198.patch
-Patch2:         0002-Add-logfilelevel-configuration-RhBug-1802074.patch
-Patch3:         0003-Enhance-repo-variables-documentation-RhBug-1848161-1848615.patch
-Patch4:         0004-Update-translations-RhBug-1820544.patch
+# https://github.com/rpm-software-management/dnf/commit/f6d1e4308769efaa6175f70d52bfd784c62fbf98
+Patch1:         0001-tests-SQL-write-a-readonly-folder.patch
+# https://github.com/rpm-software-management/dnf/commit/c2e4901cec947e5be2e5ff5afa22691841d00bdc
+Patch2:         0002-Revert-Fix-setopt-cachedir-writing-outside-of-installroot.patch
 
 BuildArch:      noarch
 BuildRequires:  cmake
@@ -410,6 +410,7 @@ ln -sr  %{buildroot}%{confdir}/vars %{buildroot}%{_sysconfdir}/yum/vars
 %{_mandir}/man8/%{name}.8*
 %{_mandir}/man8/yum2dnf.8*
 %{_mandir}/man7/dnf.modularity.7*
+%{_mandir}/man5/dnf-transaction-json.5*
 %{_unitdir}/%{name}-makecache.service
 %{_unitdir}/%{name}-makecache.timer
 %{_var}/cache/%{name}/
@@ -511,6 +512,17 @@ ln -sr  %{buildroot}%{confdir}/vars %{buildroot}%{_sysconfdir}/yum/vars
 %endif
 
 %changelog
+* Wed Nov 11 2020 Nicola Sella <nsella@redhat.com> - 4.4.2-2
+- Backport patch Revert "Fix --setopt=cachedir writing outside of installroot"
+
+* Tue Nov 10 2020 Nicola Sella <nsella@redhat.com> - 4.4.2-1
+- Update to 4.4.2
+- spec: Fix building with new cmake macros (backport from downstream)
+- Warn about key retrieval over http:
+- Fix --setopt=cachedir writing outside of installroot
+- Add vendor to dnf API (RhBug:1876561)
+- Add allow_vendor_change option (RhBug:1788371) (RhBug:1788371)
+
 * Tue Jul 28 2020 Marek Blaha <mblaha@redhat.com> - 4.2.23-4
 - Update translations
 

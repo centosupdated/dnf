@@ -82,7 +82,7 @@ It supports RPMs, modules and comps groups & environments.
 
 Name:           dnf
 Version:        4.4.2
-Release:        3%{?dist}
+Release:        5%{?dist}
 Summary:        %{pkg_summary}
 # For a breakdown of the licensing, see PACKAGE-LICENSING
 License:        GPLv2+ and GPLv2 and GPL
@@ -96,6 +96,15 @@ Patch2:         0002-Revert-Fix-setopt-cachedir-writing-outside-of-installroot.p
 Patch3:         0003-Post-transaction-summary-is-logged-for-API-users-RhBug-1855158.patch
 # https://github.com/rpm-software-management/dnf/pull/1698
 Patch4:         0004-Log-scriptlets-output-also-for-API-users-RhBug-1847340.patch
+# https://github.com/rpm-software-management/dnf/pull/1659
+# https://github.com/rpm-software-management/dnf/pull/1689
+# https://github.com/rpm-software-management/dnf/pull/1709
+# https://github.com/rpm-software-management/dnf/pull/1690
+Patch5:         0005-dnf-history-operations-that-work-with-comps-correctly.patch
+# https://github.com/rpm-software-management/dnf/pull/1691
+Patch6:         0006-Remove-sourcepackages-from-install-upgrade-set.patch
+# https://github.com/rpm-software-management/dnf/pull/1710
+Patch7:         0007-Fix-documentation-of-globs-not-supporting-curly-brackets.patch
 
 BuildArch:      noarch
 BuildRequires:  cmake
@@ -516,6 +525,14 @@ ln -sr  %{buildroot}%{confdir}/vars %{buildroot}%{_sysconfdir}/yum/vars
 %endif
 
 %changelog
+* Fri Jan 15 2021 Nicola Sella <nsella@redhat.com> - 4.4.2-5
+- Fix patch for dnf history operations
+
+* Thu Jan 14 2021 Nicola Sella <nsella@redhat.com> - 4.4.2-4
+- `dnf history` operations that work with comps correctly
+- Remove sourcepackages from install/upgrade set
+- Fix documentation of globs not supporting curly brackets
+
 * Thu Jan 07 2021 Nicola Sella <nsella@redhat.com> - 4.4.2-3
 - Backport patches
 - Log scriptlets output also for API users (RhBug:1847340)

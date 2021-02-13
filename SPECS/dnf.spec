@@ -82,7 +82,7 @@ It supports RPMs, modules and comps groups & environments.
 
 Name:           dnf
 Version:        4.4.2
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        %{pkg_summary}
 # For a breakdown of the licensing, see PACKAGE-LICENSING
 License:        GPLv2+ and GPLv2 and GPL
@@ -105,6 +105,10 @@ Patch5:         0005-dnf-history-operations-that-work-with-comps-correctly.patch
 Patch6:         0006-Remove-sourcepackages-from-install-upgrade-set.patch
 # https://github.com/rpm-software-management/dnf/pull/1710
 Patch7:         0007-Fix-documentation-of-globs-not-supporting-curly-brackets.patch
+# https://github.com/rpm-software-management/dnf/pull/1685
+Patch8:         0008-Module-switch-command.patch
+# https://github.com/rpm-software-management/dnf/pull/1702
+Patch9:         0009-yum.misc.decompress-to-handle-uncompressed-files-RhBug-1895059.patch
 
 BuildArch:      noarch
 BuildRequires:  cmake
@@ -525,6 +529,9 @@ ln -sr  %{buildroot}%{confdir}/vars %{buildroot}%{_sysconfdir}/yum/vars
 %endif
 
 %changelog
+* Fri Jan 29 2021 Nicola Sella <nsella@redhat.com> - 4.4.2-6
+- yum.misc.decompress() to handle uncompressed files (RhBug:1895059)
+- Module switch command
 * Fri Jan 15 2021 Nicola Sella <nsella@redhat.com> - 4.4.2-5
 - Fix patch for dnf history operations
 

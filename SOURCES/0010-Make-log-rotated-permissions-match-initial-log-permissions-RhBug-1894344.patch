@@ -1,0 +1,22 @@
+From 04b1a90bb24b7e98d4e001c44f8b3f563ad5f0f6 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ale=C5=A1=20Mat=C4=9Bj?= <amatej@redhat.com>
+Date: Tue, 24 Nov 2020 14:31:21 +0100
+Subject: [PATCH] Make rotated log file (mode, owner, group) match previous log
+ settings (RhBug:1894344)
+
+https://bugzilla.redhat.com/show_bug.cgi?id=1894344
+---
+ etc/logrotate.d/dnf | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/etc/logrotate.d/dnf b/etc/logrotate.d/dnf
+index b96c6ff9b4..0ce2629f1b 100644
+--- a/etc/logrotate.d/dnf
++++ b/etc/logrotate.d/dnf
+@@ -3,5 +3,5 @@
+     notifempty
+     rotate 4
+     weekly
+-    create 0600 root root
++    create
+ }

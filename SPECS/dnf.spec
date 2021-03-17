@@ -82,7 +82,7 @@ It supports RPMs, modules and comps groups & environments.
 
 Name:           dnf
 Version:        4.4.2
-Release:        11%{?dist}
+Release:        11.1%{?dist}
 Summary:        %{pkg_summary}
 # For a breakdown of the licensing, see PACKAGE-LICENSING
 License:        GPLv2+ and GPLv2 and GPL
@@ -128,6 +128,8 @@ Patch17:        0017-Set-persistdir-for-fill-sack-from-repos-in-cache-tests-RhBu
 # https://github.com/rpm-software-management/dnf/pull/1725
 Patch18:        0018-Allow-stream-switching-if-option-enabled.patch
 Patch19:        0019-Update-translations.patch
+
+Patch9999:      https://github.com/rpm-software-management/dnf/pull/1743.patch
 
 BuildArch:      noarch
 BuildRequires:  cmake
@@ -548,6 +550,9 @@ ln -sr  %{buildroot}%{confdir}/vars %{buildroot}%{_sysconfdir}/yum/vars
 %endif
 
 %changelog
+* Wed Mar 17 2021 Matthew Almond <malmond@fb.com> - 4.4.2-11.1
+- PR1743 bugfix (RhBug:1935465)
+
 * Mon Mar 8 2021 Marek Blaha <mblaha@redhat.com> - 4.4.2-11
 - Update translations
 

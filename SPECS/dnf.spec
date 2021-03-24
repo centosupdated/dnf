@@ -5,7 +5,7 @@
 %global rpm_version 4.14.2-35
 
 # conflicts
-%global conflicts_dnf_plugins_core_version 4.0.16
+%global conflicts_dnf_plugins_core_version 4.0.18-4.1
 %global conflicts_dnf_plugins_extras_version 4.0.4
 %global conflicts_dnfdaemon_version 0.3.19
 
@@ -129,7 +129,9 @@ Patch17:        0017-Set-persistdir-for-fill-sack-from-repos-in-cache-tests-RhBu
 Patch18:        0018-Allow-stream-switching-if-option-enabled.patch
 Patch19:        0019-Update-translations.patch
 
+Requires:       libdnf(pr1164)
 Patch9999:      https://github.com/rpm-software-management/dnf/pull/1743.patch
+Provides:       dnf(pr1743)
 
 BuildArch:      noarch
 BuildRequires:  cmake

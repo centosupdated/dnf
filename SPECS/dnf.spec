@@ -1,5 +1,5 @@
 # default dependencies
-%global hawkey_version 0.48.0-3
+%global hawkey_version 0.55.0-5
 %global libcomps_version 0.1.8
 %global libmodulemd_version 1.4.0
 %global rpm_version 4.14.2-35
@@ -81,17 +81,53 @@
 It supports RPMs, modules and comps groups & environments.
 
 Name:           dnf
-Version:        4.2.23
-Release:        4%{?dist}
+Version:        4.4.2
+Release:        11%{?dist}
 Summary:        %{pkg_summary}
 # For a breakdown of the licensing, see PACKAGE-LICENSING
 License:        GPLv2+ and GPLv2 and GPL
 URL:            https://github.com/rpm-software-management/dnf
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
-Patch1:         0001-Handle-empty-comps-group-name-RhBug1826198.patch
-Patch2:         0002-Add-logfilelevel-configuration-RhBug-1802074.patch
-Patch3:         0003-Enhance-repo-variables-documentation-RhBug-1848161-1848615.patch
-Patch4:         0004-Update-translations-RhBug-1820544.patch
+# https://github.com/rpm-software-management/dnf/commit/f6d1e4308769efaa6175f70d52bfd784c62fbf98
+Patch1:         0001-tests-SQL-write-a-readonly-folder.patch
+# https://github.com/rpm-software-management/dnf/commit/c2e4901cec947e5be2e5ff5afa22691841d00bdc
+Patch2:         0002-Revert-Fix-setopt-cachedir-writing-outside-of-installroot.patch
+# https://github.com/rpm-software-management/dnf/pull/1675
+Patch3:         0003-Post-transaction-summary-is-logged-for-API-users-RhBug-1855158.patch
+# https://github.com/rpm-software-management/dnf/pull/1698
+Patch4:         0004-Log-scriptlets-output-also-for-API-users-RhBug-1847340.patch
+# https://github.com/rpm-software-management/dnf/pull/1659
+# https://github.com/rpm-software-management/dnf/pull/1689
+# https://github.com/rpm-software-management/dnf/pull/1709
+# https://github.com/rpm-software-management/dnf/pull/1690
+Patch5:         0005-dnf-history-operations-that-work-with-comps-correctly.patch
+# https://github.com/rpm-software-management/dnf/pull/1691
+Patch6:         0006-Remove-sourcepackages-from-install-upgrade-set.patch
+# https://github.com/rpm-software-management/dnf/pull/1710
+Patch7:         0007-Fix-documentation-of-globs-not-supporting-curly-brackets.patch
+# https://github.com/rpm-software-management/dnf/pull/1685
+Patch8:         0008-Module-switch-command.patch
+# https://github.com/rpm-software-management/dnf/pull/1702
+Patch9:         0009-yum.misc.decompress-to-handle-uncompressed-files-RhBug-1895059.patch
+# https://github.com/rpm-software-management/dnf/pull/1693
+Patch10:        0010-Make-log-rotated-permissions-match-initial-log-permissions-RhBug-1894344.patch
+# https://github.com/rpm-software-management/dnf/pull/1692
+Patch11:        0011-Add-new-attribute-for-Package--from-repo.patch
+# https://github.com/rpm-software-management/dnf/pull/1695
+Patch12:        0012-Change-behaviour-of-Package-.from-repo.patch
+# https://github.com/rpm-software-management/dnf/pull/1686
+Patch13:        0013-Package-add-a-get-header--method.patch
+# https://github.com/rpm-software-management/dnf/pull/1703
+Patch14:        0014-Add-api-function-fill-sack-from-repos-in-cache-RhBug-1865803.patch
+# https://github.com/rpm-software-management/dnf/pull/1711
+Patch15:        0015-Add-tests-and-docs-for-fill-sack-from-repos-in-cache-RhBug-1865803.patch
+# https://github.com/rpm-software-management/dnf/pull/1721
+Patch16:        0016-Run-tests-for-fill-sack-from-repos-in-cache-in-installroot..patch
+#https://github.com/rpm-software-management/dnf/pull/1723
+Patch17:        0017-Set-persistdir-for-fill-sack-from-repos-in-cache-tests-RhBug-1865803.patch
+# https://github.com/rpm-software-management/dnf/pull/1725
+Patch18:        0018-Allow-stream-switching-if-option-enabled.patch
+Patch19:        0019-Update-translations.patch
 
 BuildArch:      noarch
 BuildRequires:  cmake
@@ -410,6 +446,7 @@ ln -sr  %{buildroot}%{confdir}/vars %{buildroot}%{_sysconfdir}/yum/vars
 %{_mandir}/man8/%{name}.8*
 %{_mandir}/man8/yum2dnf.8*
 %{_mandir}/man7/dnf.modularity.7*
+%{_mandir}/man5/dnf-transaction-json.5*
 %{_unitdir}/%{name}-makecache.service
 %{_unitdir}/%{name}-makecache.timer
 %{_var}/cache/%{name}/
@@ -511,6 +548,54 @@ ln -sr  %{buildroot}%{confdir}/vars %{buildroot}%{_sysconfdir}/yum/vars
 %endif
 
 %changelog
+* Mon Mar 8 2021 Marek Blaha <mblaha@redhat.com> - 4.4.2-11
+- Update translations
+
+* Thu Feb 11 2021 Nicola Sella <nsella@redhat.com> - 4.4.2-10
+- Allow stream switching if option enabled
+
+* Tue Feb 09 2021 Nicola Sella <nsella@redhat.com> - 4.4.2-9
+- Set persistdir for fill_sack_from_repos_in_cache tests (RhBug:1865803)
+
+* Mon Feb 08 2021 Nicola Sella <nsella@redhat.com> - 4.4.2-8
+- Add api function: fill_sack_from_repos_in_cache (RhBug:1865803)
+- Add tests and docs for fill_sack_from_repos_in_cache (RhBug:1865803)
+- Run tests for fill_sack_from_repos_in_cache in installroot
+
+* Fri Feb 05 2021 Nicola Sella <nsella@redhat.com> - 4.4.2-7
+- Make log rotated permissions match initial log permissions (RhBug:1894344)
+- Add new attribute for Package - from_repo
+- Change behaviour of Package().from_repo
+- Package: add a get_header() method
+
+* Fri Jan 29 2021 Nicola Sella <nsella@redhat.com> - 4.4.2-6
+- yum.misc.decompress() to handle uncompressed files (RhBug:1895059)
+- Module switch command
+
+* Fri Jan 15 2021 Nicola Sella <nsella@redhat.com> - 4.4.2-5
+- Fix patch for dnf history operations
+
+* Thu Jan 14 2021 Nicola Sella <nsella@redhat.com> - 4.4.2-4
+- `dnf history` operations that work with comps correctly
+- Remove sourcepackages from install/upgrade set
+- Fix documentation of globs not supporting curly brackets
+
+* Thu Jan 07 2021 Nicola Sella <nsella@redhat.com> - 4.4.2-3
+- Backport patches
+- Log scriptlets output also for API users (RhBug:1847340)
+- Post transaction summary is logged for API users (RhBug:1855158) 
+
+* Wed Nov 11 2020 Nicola Sella <nsella@redhat.com> - 4.4.2-2
+- Backport patch Revert "Fix --setopt=cachedir writing outside of installroot"
+
+* Tue Nov 10 2020 Nicola Sella <nsella@redhat.com> - 4.4.2-1
+- Update to 4.4.2
+- spec: Fix building with new cmake macros (backport from downstream)
+- Warn about key retrieval over http:
+- Fix --setopt=cachedir writing outside of installroot
+- Add vendor to dnf API (RhBug:1876561)
+- Add allow_vendor_change option (RhBug:1788371) (RhBug:1788371)
+
 * Tue Jul 28 2020 Marek Blaha <mblaha@redhat.com> - 4.2.23-4
 - Update translations
 

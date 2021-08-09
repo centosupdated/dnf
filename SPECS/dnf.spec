@@ -66,13 +66,14 @@ It supports RPMs, modules and comps groups & environments.
 
 Name:           dnf
 Version:        4.7.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        %{pkg_summary}
 # For a breakdown of the licensing, see PACKAGE-LICENSING
 License:        GPLv2+
 URL:            https://github.com/rpm-software-management/dnf
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
 Patch1:         0001-Set-top-level-directory-for-unittest.patch
+Patch2:         0002-dnfrpmmiscutilspy-fix-usage-of-_.patch
 
 BuildArch:      noarch
 BuildRequires:  cmake
@@ -372,6 +373,9 @@ popd
 %{python3_sitelib}/%{name}/automatic/
 
 %changelog
+* Tue Jul 27 2021 Pavla Kratochvilova <pkratoch@redhat.com> - 4.7.0-2
+- Fix covscan issue: dnf/rpm/miscutils.py: fix usage of _()
+
 * Wed May 19 2021 Pavla Kratochvilova <pkratoch@redhat.com> - 4.7.0-1
 - Update to 4.7.0
 - New optional parameter for filter_modules enables following modular obsoletes based on a config option module_obsoletes

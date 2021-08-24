@@ -66,7 +66,7 @@ It supports RPMs, modules and comps groups & environments.
 
 Name:           dnf
 Version:        4.7.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        %{pkg_summary}
 # For a breakdown of the licensing, see PACKAGE-LICENSING
 License:        GPLv2+
@@ -74,6 +74,9 @@ URL:            https://github.com/rpm-software-management/dnf
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
 Patch1:         0001-Set-top-level-directory-for-unittest.patch
 Patch2:         0002-dnfrpmmiscutilspy-fix-usage-of-_.patch
+Patch3:         0003-Pass-the-package-to-rpmkeys-stdin.patch
+Patch4:         0004-Use-rpmkeys-alone-to-verify-signature.patch
+Patch5:         0005-Lower-_pkgverify_level-to-signature-for-signature-checking-with-rpmkeys.patch
 
 BuildArch:      noarch
 BuildRequires:  cmake
@@ -373,6 +376,9 @@ popd
 %{python3_sitelib}/%{name}/automatic/
 
 %changelog
+* Mon Aug 16 2021 Pavla Kratochvilova <pkratoch@redhat.com> - 4.7.0-3
+- Improve signature checking using rpmkeys (RhBug:1967454)
+
 * Tue Jul 27 2021 Pavla Kratochvilova <pkratoch@redhat.com> - 4.7.0-2
 - Fix covscan issue: dnf/rpm/miscutils.py: fix usage of _()
 

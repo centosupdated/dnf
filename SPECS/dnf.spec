@@ -66,13 +66,18 @@ It supports RPMs, modules and comps groups & environments.
 
 Name:           dnf
 Version:        4.7.0
-Release:        1.1%{?dist}
+Release:        4.1%{?dist}
 Summary:        %{pkg_summary}
 # For a breakdown of the licensing, see PACKAGE-LICENSING
 License:        GPLv2+
 URL:            https://github.com/rpm-software-management/dnf
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
 Patch1:         0001-Set-top-level-directory-for-unittest.patch
+Patch2:         0002-dnfrpmmiscutilspy-fix-usage-of-_.patch
+Patch3:         0003-Pass-the-package-to-rpmkeys-stdin.patch
+Patch4:         0004-Use-rpmkeys-alone-to-verify-signature.patch
+Patch5:         0005-Lower-_pkgverify_level-to-signature-for-signature-checking-with-rpmkeys.patch
+Patch6:         0006-Update-translations.patch
 
 Patch9998:      https://github.com/rpm-software-management/dnf/pull/1761.patch
 Provides:       dnf(pr1761)
@@ -377,9 +382,18 @@ popd
 %{python3_sitelib}/%{name}/automatic/
 
 %changelog
-* Wed Jul  7 2021 Michel Alexandre Salim <salimma@centosproject.org> - 4.7.0-1.1
+* Fri Oct  1 2021 Neal Gompa <ngompa@centosproject.org> - 4.7.0-4.1
 - Merge 4.7.0 update into hsx branch
 - See 4.4.2-11.2..3 for changes
+
+* Mon Sep 13 2021 Marek Blaha <mblaha@redhat.com> - 4.7.0-4
+- Update translations (RhBug:1961632)
+
+* Mon Aug 16 2021 Pavla Kratochvilova <pkratoch@redhat.com> - 4.7.0-3
+- Improve signature checking using rpmkeys (RhBug:1967454)
+
+* Tue Jul 27 2021 Pavla Kratochvilova <pkratoch@redhat.com> - 4.7.0-2
+- Fix covscan issue: dnf/rpm/miscutils.py: fix usage of _()
 
 * Wed May 19 2021 Pavla Kratochvilova <pkratoch@redhat.com> - 4.7.0-1
 - Update to 4.7.0

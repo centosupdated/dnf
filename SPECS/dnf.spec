@@ -66,7 +66,7 @@ It supports RPMs, modules and comps groups & environments.
 
 Name:           dnf
 Version:        4.7.0
-Release:        5%{?dist}
+Release:        5.1%{?dist}
 Summary:        %{pkg_summary}
 # For a breakdown of the licensing, see PACKAGE-LICENSING
 License:        GPLv2+
@@ -388,6 +388,9 @@ popd
 %{python3_sitelib}/%{name}/automatic/
 
 %changelog
+* Tue Feb 01 2022 Manu Bretelle <chantra@fb.com> - 4.7.0-5.1
+- Rebuild for Hyperscale
+
 * Tue Nov 09 2021 Pavla Kratochvilova <pkratoch@redhat.com> - 4.7.0-5
 - Bump release number because of conflicting version of 8.5 build
 

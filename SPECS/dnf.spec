@@ -66,7 +66,7 @@ It supports RPMs, modules and comps groups & environments.
 
 Name:           dnf
 Version:        4.7.0
-Release:        7%{?dist}
+Release:        8%{?dist}
 Summary:        %{pkg_summary}
 # For a breakdown of the licensing, see PACKAGE-LICENSING
 License:        GPLv2+
@@ -85,6 +85,7 @@ Patch10:        0010-doc-Improve-description-of-multilib_policyall-RhBug19966811
 Patch11:        0011-Fix-Python-dnf-API-does-not-respect-cacheonly-RhBug1862970.patch
 Patch12:        0012-Documentation-API-notes-for-cacheonly.patch
 Patch13:        0013-Allow-destdir-option-with-modulesync-command.patch
+Patch14:        0014-Update-translations-RhBug-2017270.patch
 
 BuildArch:      noarch
 BuildRequires:  cmake
@@ -384,6 +385,9 @@ popd
 %{python3_sitelib}/%{name}/automatic/
 
 %changelog
+* Fri Mar 18 2022 Marek Blaha <mblaha@redhat.com> - 4.7.0-8
+- Update translations
+
 * Fri Jan 14 2022 Pavla Kratochvilova <pkratoch@redhat.com> - 4.7.0-7
 - Rebuild with new release number
 

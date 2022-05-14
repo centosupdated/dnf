@@ -2,7 +2,7 @@
 %define __cmake_in_source_build 1
 
 # default dependencies
-%global hawkey_version 0.61.1
+%global hawkey_version 0.63.0-8
 %global libcomps_version 0.1.8
 %global libmodulemd_version 2.9.3
 %global rpm_version 4.14.2-35
@@ -66,7 +66,7 @@ It supports RPMs, modules and comps groups & environments.
 
 Name:           dnf
 Version:        4.7.0
-Release:        8%{?dist}
+Release:        9%{?dist}
 Summary:        %{pkg_summary}
 # For a breakdown of the licensing, see PACKAGE-LICENSING
 License:        GPLv2+
@@ -85,7 +85,12 @@ Patch10:        0010-doc-Improve-description-of-multilib_policyall-RhBug19966811
 Patch11:        0011-Fix-Python-dnf-API-does-not-respect-cacheonly-RhBug1862970.patch
 Patch12:        0012-Documentation-API-notes-for-cacheonly.patch
 Patch13:        0013-Allow-destdir-option-with-modulesync-command.patch
-Patch14:        0014-Update-translations-RhBug-2017270.patch
+Patch14:        0014-Add-documentation-for-query-api-flags.patch
+Patch15:        0015-Fix-processing-of-download-errors-RhBug-2024527.patch
+Patch16:        0016-Fix-unittests-that-relied-on-checksum-being-at-the-e.patch
+Patch17:        0017-cli-commands-history-Fix-history-undo-on-a-Reason-Ch.patch
+Patch18:        0018-Fix-remove-when-no-repos-are-enabled-RhBz-2064341.patch
+Patch19:        0019-doc-Improve-proxy-configuration-option-documentation.patch
 
 BuildArch:      noarch
 BuildRequires:  cmake
@@ -385,8 +390,12 @@ popd
 %{python3_sitelib}/%{name}/automatic/
 
 %changelog
-* Fri Mar 18 2022 Marek Blaha <mblaha@redhat.com> - 4.7.0-8
-- Update translations
+* Wed May 04 2022 Lukas Hrazky <lhrazky@redhat.com> - 4.7.0-8
+- Add documentation for query api flags
+- Fix processing of download errors
+- Fix history undo on a Reason Change
+- Fix remove when no repos are enabled
+- Improve "proxy" configuration option documentation
 
 * Fri Jan 14 2022 Pavla Kratochvilova <pkratoch@redhat.com> - 4.7.0-7
 - Rebuild with new release number

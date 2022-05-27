@@ -9,7 +9,7 @@ Subject: [PATCH] Allow destdir option with modulesync command
  2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/dnf/cli/cli.py b/dnf/cli/cli.py
-index 6576997..a315201 100644
+index 65769978..a315201c 100644
 --- a/dnf/cli/cli.py
 +++ b/dnf/cli/cli.py
 @@ -810,7 +810,7 @@ class Cli(object):
@@ -22,7 +22,7 @@ index 6576997..a315201 100644
                                    'or download or system-upgrade command.')
                  )
 diff --git a/doc/command_ref.rst b/doc/command_ref.rst
-index f96c0ea..42aec72 100644
+index f96c0eac..42aec72c 100644
 --- a/doc/command_ref.rst
 +++ b/doc/command_ref.rst
 @@ -182,7 +182,7 @@ Options
@@ -34,6 +34,6 @@ index f96c0ea..42aec72 100644
      (dnf-plugins-extras).
  
  .. _downloadonly-label:
---
-libgit2 1.1.0
+-- 
+2.35.1
 

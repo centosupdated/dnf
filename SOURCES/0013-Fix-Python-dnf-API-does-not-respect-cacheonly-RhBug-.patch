@@ -1,7 +1,8 @@
 From db52d259645daf8ca0ae06e829787d36171f2d5b Mon Sep 17 00:00:00 2001
 From: Jaroslav Rohel <jrohel@redhat.com>
 Date: Wed, 20 Oct 2021 09:20:03 +0200
-Subject: [PATCH] Fix: Python dnf API does not respect cacheonly (RhBug:1862970)
+Subject: [PATCH] Fix: Python dnf API does not respect cacheonly
+ (RhBug:1862970)
 
 `Repo` object has always been constructed with default synchronization
 strategy. The configuration option `cacheonly` was ignored. DNF
@@ -16,7 +17,7 @@ during demand processing.
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/dnf/repo.py b/dnf/repo.py
-index bb42230..1822cf0 100644
+index bb422309..1822cf01 100644
 --- a/dnf/repo.py
 +++ b/dnf/repo.py
 @@ -434,7 +434,7 @@ class Repo(dnf.conf.RepoConf):
@@ -28,6 +29,6 @@ index bb42230..1822cf0 100644
          if parent_conf:
              self._repo.setSubstitutions(parent_conf.substitutions)
          self._substitutions = dnf.conf.substitutions.Substitutions()
---
-libgit2 1.0.1
+-- 
+2.35.1
 

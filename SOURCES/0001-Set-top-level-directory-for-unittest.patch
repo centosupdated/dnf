@@ -1,4 +1,4 @@
-From 6eff0fe7850624791f049a17a41d779915f30f94 Mon Sep 17 00:00:00 2001
+From 423c987b6b14ec0a6277181ac7c038b50033296d Mon Sep 17 00:00:00 2001
 From: Pavla Kratochvilova <pkratoch@redhat.com>
 Date: Wed, 19 May 2021 12:58:30 +0200
 Subject: [PATCH] Set top-level directory for unittest
@@ -10,7 +10,7 @@ the sys.path and the tests fail. This fixes the issue.
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/tests/CMakeLists.txt b/tests/CMakeLists.txt
-index 77a4894..b7f4031 100644
+index b15cc62b..dedc46fd 100644
 --- a/tests/CMakeLists.txt
 +++ b/tests/CMakeLists.txt
 @@ -1,6 +1,6 @@
@@ -21,6 +21,6 @@ index 77a4894..b7f4031 100644
      WORKING_DIRECTORY ${PROJECT_SOURCE_DIR})
  
  # For libdnf built with sanitizers, has no effect otherwise.
---
-libgit2 1.0.1
+-- 
+2.35.1
 

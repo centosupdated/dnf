@@ -1,8 +1,7 @@
 From fe87499e6745795b1dc6225fa102a1242eb9ffc8 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Luk=C3=A1=C5=A1=20Hr=C3=A1zk=C3=BD?= <lhrazky@redhat.com>
 Date: Thu, 17 Feb 2022 18:46:22 +0100
-Subject: [PATCH 17/19] cli/commands/history: Fix history undo on a Reason
- Change
+Subject: [PATCH] cli/commands/history: Fix history undo on a Reason Change
 
 The previous reason needs to be fetched from the history db. It's
 inefficient to parse the nevra after it was serialized in a previous
@@ -61,5 +60,5 @@ index 293d93fc..21d04a1a 100644
                      # erase repo_id, because it's not possible to perform forward actions from the @System repo
                      ti["repo_id"] = None
 -- 
-2.31.1
+2.35.1
 

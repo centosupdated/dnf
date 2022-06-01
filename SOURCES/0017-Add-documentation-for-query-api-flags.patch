@@ -1,7 +1,7 @@
 From 27f26c607c44b8331b23c861241a8509c2452531 Mon Sep 17 00:00:00 2001
 From: sbluhm <stefan.bluhm@clacee.eu>
 Date: Sun, 9 Jan 2022 14:30:19 +0100
-Subject: [PATCH 14/19] Add documentation for query api flags
+Subject: [PATCH] Add documentation for query api flags
 
 = changelog =
 msg: Add documentation for query api flags
@@ -53,5 +53,5 @@ index 79719878..ac843fc9 100644
  
      Returns a new instance of sack containing only installed packages (@System repo). Useful to get list of the installed RPMs after transaction.
 -- 
-2.31.1
+2.35.1
 

@@ -1,8 +1,8 @@
 From 8f05ee29b7398fa6d18c7113a533f1d8726239df Mon Sep 17 00:00:00 2001
 From: Jaroslav Rohel <jrohel@redhat.com>
 Date: Tue, 12 Apr 2022 12:25:05 +0200
-Subject: [PATCH 19/19] [doc] Improve "proxy" configuration option
- documentation (RhBug:2072332)
+Subject: [PATCH] [doc] Improve "proxy" configuration option documentation
+ (RhBug:2072332)
 
 ---
  doc/conf_ref.rst | 4 ++--
@@ -26,5 +26,5 @@ index 75bcdf75..885a4560 100644
  ``proxy_username``
      :ref:`string <string-label>`
 -- 
-2.31.1
+2.35.1
 

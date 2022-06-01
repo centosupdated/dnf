@@ -1,8 +1,8 @@
 From 0da73ea1304005b796842d96679d6ea31cdeea3c Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Ale=C5=A1=20Mat=C4=9Bj?= <amatej@redhat.com>
 Date: Tue, 1 Mar 2022 12:42:23 +0100
-Subject: [PATCH 16/19] Fix unittests that relied on checksum being at the end
- of solvfiles
+Subject: [PATCH] Fix unittests that relied on checksum being at the end of
+ solvfiles
 
 ---
  tests/test_fill_sack_from_repos_in_cache.py | 26 +++++++++++----------
@@ -77,5 +77,5 @@ index a8de287c..30d02cfe 100644
  
          self.test_base.fill_sack_from_repos_in_cache(load_system_repo=False)
 -- 
-2.31.1
+2.35.1
 

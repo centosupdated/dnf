@@ -66,7 +66,7 @@ It supports RPMs, modules and comps groups & environments.
 
 Name:           dnf
 Version:        4.7.0
-Release:        10%{?dist}
+Release:        11%{?dist}
 Summary:        %{pkg_summary}
 # For a breakdown of the licensing, see PACKAGE-LICENSING
 License:        GPLv2+
@@ -99,6 +99,9 @@ Patch0020:      0020-cli-commands-history-Fix-history-undo-on-a-Reason-Ch.patch
 Patch0021:      0021-Fix-remove-when-no-repos-are-enabled-RhBz-2064341.patch
 Patch0022:      0022-doc-Improve-proxy-configuration-option-documentation.patch
 Patch0023:      0023-Base.reset-plug-temporary-leak-of-libsolv-s-page-fil.patch
+Patch0024:      0024-doc-Describe-how-gpg-keys-are-stored-for-repo_ggpche.patch
+Patch0025:      0025-Add-only-relevant-pkgs-to-upgrade-transaction-RhBug-.patch
+Patch0026:      0026-Use-installed_all-because-installed_query-is-filtere.patch
 
 BuildArch:      noarch
 BuildRequires:  cmake
@@ -398,6 +401,10 @@ popd
 %{python3_sitelib}/%{name}/automatic/
 
 %changelog
+* Tue Jul 19 2022 Lukas Hrazky <lhrazky@redhat.com> - 4.7.0-11
+- [doc] Describe how gpg keys are stored for `repo_ggpcheck`
+- Add only relevant pkgs to upgrade transaction (RhBug:2097757)
+
 * Tue May 24 2022 Richard W.M. Jones <rjones@redhat.com> - 4.7.0-10
 - Backport fix for leaks of libsolv's page file descriptors in Base object
   resolves: rhbz#2087734

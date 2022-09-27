@@ -1,7 +1,8 @@
-From b05f4589e4afb69240ae2001246a5ffb5d6b1b90 Mon Sep 17 00:00:00 2001
-From: Aleš Matěj <amatej@redhat.com>
+From 185330e5d5f5e07f40ed08c706fd997abffd5e78 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ale=C5=A1=20Mat=C4=9Bj?= <amatej@redhat.com>
 Date: Thu, 3 Jun 2021 11:23:31 +0200
-Subject: [PATCH] Lower _pkgverify_level to signature for signature checking with rpmkeys
+Subject: [PATCH] Lower _pkgverify_level to signature for signature checking
+ with rpmkeys
 
 We don't want to be veryfing digests as well when checking signatures.
 It would break legacy package installation in FIPS mode due to MD5
@@ -13,7 +14,7 @@ Follow up for https://github.com/rpm-software-management/dnf/pull/1753
  1 file changed, 3 insertions(+), 4 deletions(-)
 
 diff --git a/dnf/rpm/miscutils.py b/dnf/rpm/miscutils.py
-index 9d5b286..46ef475 100644
+index 9d5b2860..46ef4754 100644
 --- a/dnf/rpm/miscutils.py
 +++ b/dnf/rpm/miscutils.py
 @@ -66,11 +66,10 @@ def _verifyPackageUsingRpmkeys(package, installroot):
@@ -31,6 +32,6 @@ index 9d5b286..46ef475 100644
              '-')
      with subprocess.Popen(
              args=args,
---
-libgit2 1.0.1
+-- 
+2.35.1
 

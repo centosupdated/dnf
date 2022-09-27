@@ -8,7 +8,7 @@ Subject: [PATCH] Documentation: API notes for cacheonly
  1 file changed, 3 insertions(+)
 
 diff --git a/doc/conf_ref.rst b/doc/conf_ref.rst
-index 83b14ec..75bcdf7 100644
+index 83b14ecd..75bcdf75 100644
 --- a/doc/conf_ref.rst
 +++ b/doc/conf_ref.rst
 @@ -129,6 +129,9 @@ configuration file by your distribution to override the DNF defaults.
@@ -21,6 +21,6 @@ index 83b14ec..75bcdf7 100644
  .. _check_config_file_age-label:
  
  ``check_config_file_age``
---
-libgit2 1.0.1
+-- 
+2.35.1
 

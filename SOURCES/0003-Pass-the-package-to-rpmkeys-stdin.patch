@@ -1,4 +1,4 @@
-From 134b095b0833956cadfc02a9a1e7ca1344cd5aaa Mon Sep 17 00:00:00 2001
+From f109c57ab18d8b1a80e707df3c3f7ad8930bdd42 Mon Sep 17 00:00:00 2001
 From: Demi Marie Obenour <demi@invisiblethingslab.com>
 Date: Tue, 27 Apr 2021 21:07:19 -0400
 Subject: [PATCH] Pass the package to rpmkeys stdin
@@ -10,7 +10,7 @@ always be the constant "-: digests signatures OK\n".
  1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/dnf/rpm/miscutils.py b/dnf/rpm/miscutils.py
-index 7e33d4c..5f2621c 100644
+index 7e33d4c4..5f2621c2 100644
 --- a/dnf/rpm/miscutils.py
 +++ b/dnf/rpm/miscutils.py
 @@ -29,7 +29,8 @@ from shutil import which
@@ -51,6 +51,6 @@ index 7e33d4c..5f2621c 100644
                  value = 0
              else:
                  raise ValueError('Unexpected return value %r from hdr.sprintf when checking signature.' % siginfo)
---
-libgit2 1.0.1
+-- 
+2.35.1
 

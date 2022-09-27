@@ -1,7 +1,8 @@
 From f0f037db8219b1e74be4ed86f5eea53b63ca1d88 Mon Sep 17 00:00:00 2001
-From: Lukáš Hrázký <lhrazky@redhat.com>
+From: =?UTF-8?q?Luk=C3=A1=C5=A1=20Hr=C3=A1zk=C3=BD?= <lhrazky@redhat.com>
 Date: Tue, 20 Jul 2021 15:29:59 +0200
-Subject: [PATCH] comps: Make the install_or_skip() method not catch CompsError anymore
+Subject: [PATCH] comps: Make the install_or_skip() method not catch CompsError
+ anymore
 
 According to its docstring, the original intention of the method was to
 not fail on installing an already installed group/environment.
@@ -32,7 +33,7 @@ related: https://bugzilla.redhat.com/show_bug.cgi?id=1943206
  4 files changed, 16 insertions(+), 20 deletions(-)
 
 diff --git a/dnf/base.py b/dnf/base.py
-index c258a5a..babca31 100644
+index c258a5a7..babca31d 100644
 --- a/dnf/base.py
 +++ b/dnf/base.py
 @@ -1668,9 +1668,7 @@ class Base(object):
@@ -58,7 +59,7 @@ index c258a5a..babca31 100644
              return 0
          if strict:
 diff --git a/dnf/cli/commands/group.py b/dnf/cli/commands/group.py
-index cf54279..fd723c4 100644
+index cf542799..fd723c48 100644
 --- a/dnf/cli/commands/group.py
 +++ b/dnf/cli/commands/group.py
 @@ -244,9 +244,9 @@ class GroupCommand(commands.Command):
@@ -74,7 +75,7 @@ index cf54279..fd723c4 100644
      def _mark_remove(self, patterns):
          q = CompsQuery(self.base.comps, self.base.history,
 diff --git a/dnf/comps.py b/dnf/comps.py
-index 8976533..461eb27 100644
+index 89765337..461eb274 100644
 --- a/dnf/comps.py
 +++ b/dnf/comps.py
 @@ -93,15 +93,15 @@ def _fn_display_order(group):
@@ -112,7 +113,7 @@ index 8976533..461eb27 100644
          comps_env = self.comps._environment_by_id(env_id)
          if not comps_env:
 diff --git a/doc/api_base.rst b/doc/api_base.rst
-index 20d7945..03396b6 100644
+index 20d7945e..03396b69 100644
 --- a/doc/api_base.rst
 +++ b/doc/api_base.rst
 @@ -179,7 +179,7 @@
@@ -133,6 +134,6 @@ index 20d7945..03396b6 100644
  
    .. method:: environment_remove(env_id)
  
---
-libgit2 1.0.1
+-- 
+2.35.1
 

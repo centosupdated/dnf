@@ -14,12 +14,12 @@ dictionary instead of packages errors dictionary as intended.
 
 I turned the property to method which I consider more clear.
 ---
- dnf/base.py |  8 ++++----
- dnf/repo.py |  9 ++++-----
+ dnf/base.py | 8 ++++----
+ dnf/repo.py | 9 ++++-----
  2 files changed, 8 insertions(+), 9 deletions(-)
 
 diff --git a/dnf/base.py b/dnf/base.py
-index 0949ddf..b0a378c 100644
+index 0949ddf8..b0a378c2 100644
 --- a/dnf/base.py
 +++ b/dnf/base.py
 @@ -1165,8 +1165,8 @@ class Base(object):
@@ -45,7 +45,7 @@ index 0949ddf..b0a378c 100644
                  remote_size += \
                      sum(errors._bandwidth_used(pload) for pload in payloads)
 diff --git a/dnf/repo.py b/dnf/repo.py
-index b5c9849..b454e98 100644
+index b5c9849e..b454e981 100644
 --- a/dnf/repo.py
 +++ b/dnf/repo.py
 @@ -112,7 +112,7 @@ def _download_payloads(payloads, drpm):
@@ -76,6 +76,6 @@ index b5c9849..b454e98 100644
          if self._fatal:
              return {'': [self._fatal]}
          return {}
---
-libgit2 1.0.1
+-- 
+2.35.1
 

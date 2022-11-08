@@ -4,10 +4,10 @@ Date: Fri, 18 Mar 2022 13:14:01 +0100
 Subject: [PATCH] Update translations (RhBug: 2017270)
 
 ---
- po/dnf.pot  | 1164 ++++++++++++++------------
- po/fr.po    | 1527 +++++++++++++++++++---------------
+ po/dnf.pot  | 1166 ++++++++++++++------------
+ po/fr.po    | 1523 +++++++++++++++++++---------------
  po/ja.po    | 1739 +++++++++++++++++++++-----------------
- po/ko.po    | 2289 +++++++++++++++++++++++++++------------------------
+ po/ko.po    | 2291 +++++++++++++++++++++++++++------------------------
  po/zh_CN.po | 1491 ++++++++++++++++++---------------
  po/zh_TW.po | 1345 ++++++++++++++++--------------
  6 files changed, 5259 insertions(+), 4296 deletions(-)
@@ -2538,20 +2538,16 @@ index f7101537..62a8df83 100644
 -#: dnf/module/module_base.py:337 dnf/module/module_base.py:355
 -#: dnf/module/module_base.py:363 dnf/module/module_base.py:417
 -#: dnf/module/module_base.py:473 dnf/module/module_base.py:539
--msgid "Unable to resolve argument {}"
 +#: dnf/module/module_base.py:196
 +#, python-brace-format
 +msgid "No active matches for argument '{0}' in module '{1}:{2}'"
- msgstr ""
- 
--#: dnf/module/module_base.py:160
--msgid "No match for package {}"
++msgstr ""
++
 +#: dnf/module/module_base.py:228
 +#, python-brace-format
 +msgid "Installed profile '{0}' is not available in module '{1}' stream '{2}'"
- msgstr ""
- 
--#: dnf/module/module_base.py:204
++msgstr ""
++
 +#: dnf/module/module_base.py:267
 +msgid "No packages available to distrosync for package name '{}'"
 +msgstr ""
@@ -2560,9 +2556,14 @@ index f7101537..62a8df83 100644
 +#: dnf/module/module_base.py:486 dnf/module/module_base.py:505
 +#: dnf/module/module_base.py:552 dnf/module/module_base.py:611
 +#: dnf/module/module_base.py:677 dnf/module/module_base.py:840
-+msgid "Unable to resolve argument {}"
-+msgstr ""
-+
+ msgid "Unable to resolve argument {}"
+ msgstr ""
+ 
+-#: dnf/module/module_base.py:160
+-msgid "No match for package {}"
+-msgstr ""
+-
+-#: dnf/module/module_base.py:204
 +#: dnf/module/module_base.py:321
  #, python-brace-format
  msgid "Upgrading module '{0}' from Fail-Safe repository {1} is not allowed"
@@ -3575,17 +3576,14 @@ index 4e883335..bb2d3677 100644
  msgid ""
 -"It is not possible to switch enabled streams of a module.\n"
 -"It is recommended to remove all installed content from the module, and reset the module using '{prog} module reset <module_name>' command. After you reset the module, you can install the other stream."
--msgstr ""
--"Il n’est pas possible de basculer les flux actifs d’un module.\n"
--"Il et recommandé de retirer tout contenu installé par le module, et de réinitialiser le mode en utilisant la commande « {prog} module reset <nom_du_module> ». Après la réinitialisation, vous pouvez installer les autres flux."
--
--#: dnf/cli/cli.py:210
 +"It is not possible to switch enabled streams of a module unless explicitly "
 +"enabled via configuration option module_stream_switch.\n"
 +"It is recommended to rather remove all installed content from the module, "
 +"and reset the module using '{prog} module reset <module_name>' command. "
 +"After you reset the module, you can install the other stream."
-+msgstr ""
+ msgstr ""
+-"Il n’est pas possible de basculer les flux actifs d’un module.\n"
+-"Il et recommandé de retirer tout contenu installé par le module, et de réinitialiser le mode en utilisant la commande « {prog} module reset <nom_du_module> ». Après la réinitialisation, vous pouvez installer les autres flux."
 +"Il n’est pas possible de basculer les flux actifs d’un module sauf si cela "
 +"est explicitement activé par l’option de configuration "
 +"module_stream_switch.\n"
@@ -3593,7 +3591,8 @@ index 4e883335..bb2d3677 100644
 +"de réinitialiser le mode en utilisant la commande « {prog} module reset "
 +"<nom_du_module> ». Après la réinitialisation, vous pouvez installer les "
 +"autres flux."
-+
+ 
+-#: dnf/cli/cli.py:210
 +#: dnf/cli/cli.py:212
  #, python-brace-format
  msgid "{prog} will only download packages for the transaction."
@@ -5879,15 +5878,15 @@ index 4e883335..bb2d3677 100644
 -"L’installation du module à partir du dépôt Fail-Safe n’est pas permise"
 +"Le profil installé « {0} » n’est pas disponible dans le module « {1} » flux "
 +"« {2} »"
++
++#: dnf/module/module_base.py:267
++msgid "No packages available to distrosync for package name '{}'"
++msgstr "Aucun paquet distrosync disponible pour le nom de paquet « {} »"
  
 -#: dnf/module/module_base.py:159 dnf/module/module_base.py:193
 -#: dnf/module/module_base.py:337 dnf/module/module_base.py:355
 -#: dnf/module/module_base.py:363 dnf/module/module_base.py:417
 -#: dnf/module/module_base.py:473 dnf/module/module_base.py:539
-+#: dnf/module/module_base.py:267
-+msgid "No packages available to distrosync for package name '{}'"
-+msgstr "Aucun paquet distrosync disponible pour le nom de paquet « {} »"
-+
 +#: dnf/module/module_base.py:310 dnf/module/module_base.py:461
 +#: dnf/module/module_base.py:486 dnf/module/module_base.py:505
 +#: dnf/module/module_base.py:552 dnf/module/module_base.py:611
@@ -6844,7 +6843,10 @@ index 6435271c..05bbda02 100644
  #, python-format
  msgid "Package %s of lowest version already installed, cannot downgrade it."
 -msgstr "最下位バージョンのパッケージ %s はインストール済みなので、ダウングレードできません。"
--
++msgstr ""
++"最下位バージョンのパッケージ %s はインストール済みなので、ダウングレードでき"
++"ません。"
+ 
 -#: dnf/base.py:2242
 -msgid "Action not handled: {}"
 -msgstr "動作は対処されていません: {}"
@@ -6858,10 +6860,7 @@ index 6435271c..05bbda02 100644
 -#: dnf/base.py:2269
 -msgid "no package matched"
 -msgstr "一致したパッケージはありません。"
-+msgstr ""
-+"最下位バージョンのパッケージ %s はインストール済みなので、ダウングレードでき"
-+"ません。"
- 
+-
 -#: dnf/base.py:2290
 +#: dnf/base.py:2378
  msgid "No security updates needed, but {} update available"
@@ -7121,13 +7120,13 @@ index 6435271c..05bbda02 100644
  msgid "No packages marked for distribution synchronization."
 -msgstr "ディストリビューション同期対象のパッケージがありません"
 +msgstr "ディストリビューション同期対象のパッケージがありません。"
-+
+ 
+-#: dnf/cli/cli.py:428
 +#: dnf/cli/cli.py:425 dnf/cli/commands/group.py:395
 +#, python-format
 +msgid "No package %s available."
 +msgstr "利用可能なパッケージ %s はありません。"
- 
--#: dnf/cli/cli.py:428
++
 +#: dnf/cli/cli.py:434
  msgid "No packages marked for downgrade."
  msgstr "ダウングレード対象のパッケージはありません。"
@@ -7714,7 +7713,8 @@ index 6435271c..05bbda02 100644
 +msgstr ""
 +"トランザクション %s をロールバックすることはできません。ロールバックすること"
 +"で、パッケージデータベースに矛盾が生じます。"
-+
+ 
+-#: dnf/cli/commands/history.py:222
 +#: dnf/cli/commands/history.py:175
 +msgid "No transaction ID given"
 +msgstr "トランザクション ID は指定されていません"
@@ -7737,8 +7737,7 @@ index 6435271c..05bbda02 100644
 +#, python-format
 +msgid "Transaction history is incomplete, after %u."
 +msgstr "%u の後のトランザクション履歴が不完全です。"
- 
--#: dnf/cli/commands/history.py:222
++
 +#: dnf/cli/commands/history.py:256
 +msgid "No packages to list"
 +msgstr "一覧表示するパッケージはありません"
@@ -9375,12 +9374,12 @@ index 6435271c..05bbda02 100644
  msgid "repo %s: imported key 0x%s."
 -msgstr "repo %s: インポート済みの鍵 0x%s。"
 +msgstr "repo %s: インポート済みのキー 0x%s。"
-+
+ 
+-#: dnf/db/group.py:293
 +#: dnf/crypto.py:145
 +msgid "Verified using DNS record with DNSSEC signature."
 +msgstr "DNSSEC 署名付きの DNS レコードを使用して検証しました。"
- 
--#: dnf/db/group.py:293
++
 +#: dnf/crypto.py:147
 +msgid "NOT verified using DNS record."
 +msgstr "DNS レコードを使用して検証されませんでした。"
@@ -9470,7 +9469,8 @@ index 6435271c..05bbda02 100644
 -msgstr "'{}' に指定したプロファイルはありません。プロファイルを指定してください。"
 +msgstr ""
 +"'{}' に指定したプロファイルはありません。プロファイルを指定してください。"
-+
+ 
+-#: dnf/module/module_base.py:33
 +#: dnf/module/exceptions.py:27
 +msgid "No such module: {}"
 +msgstr "次のようなモジュールはありません: {}"
@@ -9502,8 +9502,7 @@ index 6435271c..05bbda02 100644
 +#: dnf/module/exceptions.py:70
 +msgid "No stream specified for '{}', please specify stream"
 +msgstr "'{}' に指定したストリームはありません。ストリームを指定してください"
- 
--#: dnf/module/module_base.py:33
++
 +#: dnf/module/exceptions.py:82
 +msgid "No such profile: {}. No profiles available"
 +msgstr ""
@@ -9591,7 +9590,11 @@ index 6435271c..05bbda02 100644
 -msgstr "フェイルセーフレポジトリーからのモジュールインストールは許可されていません"
 +msgstr ""
 +"フェイルセーフレポジトリーからのモジュールインストールは許可されていません"
-+
+ 
+-#: dnf/module/module_base.py:159 dnf/module/module_base.py:193
+-#: dnf/module/module_base.py:337 dnf/module/module_base.py:355
+-#: dnf/module/module_base.py:363 dnf/module/module_base.py:417
+-#: dnf/module/module_base.py:473 dnf/module/module_base.py:539
 +#: dnf/module/module_base.py:196
 +#, python-brace-format
 +msgid "No active matches for argument '{0}' in module '{1}:{2}'"
@@ -9607,11 +9610,7 @@ index 6435271c..05bbda02 100644
 +#: dnf/module/module_base.py:267
 +msgid "No packages available to distrosync for package name '{}'"
 +msgstr "パッケージ名 '{}' 向けに distrosync するパッケージはありません"
- 
--#: dnf/module/module_base.py:159 dnf/module/module_base.py:193
--#: dnf/module/module_base.py:337 dnf/module/module_base.py:355
--#: dnf/module/module_base.py:363 dnf/module/module_base.py:417
--#: dnf/module/module_base.py:473 dnf/module/module_base.py:539
++
 +#: dnf/module/module_base.py:310 dnf/module/module_base.py:461
 +#: dnf/module/module_base.py:486 dnf/module/module_base.py:505
 +#: dnf/module/module_base.py:552 dnf/module/module_base.py:611
@@ -9643,22 +9642,22 @@ index 6435271c..05bbda02 100644
 -msgstr "フェイルセーフレポジトリーからのモジュールアップグレードは許可されていません"
 +msgstr ""
 +"フェイルセーフレポジトリーからのモジュールアップグレードは許可されていません"
-+
+ 
+-#: dnf/module/module_base.py:367
 +#: dnf/module/module_base.py:422
 +#, python-brace-format
-+msgid ""
+ msgid ""
+-"Only module name is required. Ignoring unneeded information in argument: "
+-"'{}'"
 +"Argument '{argument}' matches {stream_count} streams ('{streams}') of module "
 +"'{module}', but none of the streams are enabled or default"
 +msgstr ""
 +"引数 '{argument}' は、モジュール '{module}' の {stream_count} ストリーム "
 +"('{streams}' と一致しますが、有効化されている、あるいはデフォルトのストリーム"
 +"はありません"
- 
--#: dnf/module/module_base.py:367
++
 +#: dnf/module/module_base.py:509
- msgid ""
--"Only module name is required. Ignoring unneeded information in argument: "
--"'{}'"
++msgid ""
 +"Only module name is required. Ignoring unneeded information in argument: '{}'"
  msgstr "モジュール名のみが必要です。引数で不必要な情報を無視します: '{}'"
  
@@ -9790,13 +9789,13 @@ index 6435271c..05bbda02 100644
  msgstr ""
 +"互換性のないメジャーバージョン \"{major}\"。サポートされているメジャーバー"
 +"ジョンは \"{major_supp}\" です。"
-+
+ 
+-#: dnf/transaction_sr.py:244
 +#: dnf/transaction_sr.py:224
 +msgid ""
 +"Conflicting TransactionReplay arguments have been specified: filename, data"
 +msgstr "競合する TransactionReplay 引数が指定されています。filename, data"
- 
--#: dnf/transaction_sr.py:244
++
 +#: dnf/transaction_sr.py:265
  #, python-brace-format
  msgid "Unexpected type of \"{id}\", {exp} expected."
@@ -10611,7 +10610,9 @@ index 449f6130..cf15d9cf 100644
  #, python-format
  msgid "Package %s of lowest version already installed, cannot downgrade it."
 -msgstr "%s 패키지의 최하위 버전이 이미 설치되어 있으므로 다운 그레이드할 수 없습니다."
--
++msgstr ""
++"%s 꾸러미의 최하위 버전이 이미 설치되어 있으므로 다운그레이드 할 수 없습니다."
+ 
 -#: dnf/base.py:2242
 -msgid "Action not handled: {}"
 -msgstr "작업이 처리되지 않았습니다: {}"
@@ -10625,9 +10626,7 @@ index 449f6130..cf15d9cf 100644
 -#: dnf/base.py:2269
 -msgid "no package matched"
 -msgstr "일치하는 패키지가 없습니다."
-+msgstr ""
-+"%s 꾸러미의 최하위 버전이 이미 설치되어 있으므로 다운그레이드 할 수 없습니다."
- 
+-
 -#: dnf/base.py:2290
 +#: dnf/base.py:2378
  msgid "No security updates needed, but {} update available"
@@ -10907,13 +10906,13 @@ index 449f6130..cf15d9cf 100644
  msgid "No packages marked for distribution synchronization."
 -msgstr "배포 동기화가 필요한 패키지가 없습니다."
 +msgstr "배포 동기화가 필요한 꾸러미가 없습니다."
-+
+ 
+-#: dnf/cli/cli.py:428
 +#: dnf/cli/cli.py:425 dnf/cli/commands/group.py:395
 +#, python-format
 +msgid "No package %s available."
 +msgstr "가용한 꾸러미(package) %s가 없습니다."
- 
--#: dnf/cli/cli.py:428
++
 +#: dnf/cli/cli.py:434
  msgid "No packages marked for downgrade."
 -msgstr "다운 그레이드 대상으로 표시된 패키지가 없습니다."
@@ -11627,12 +11626,12 @@ index 449f6130..cf15d9cf 100644
 +msgstr ""
 +"%s 연결을 되돌릴 수 없습니다. 이렇게 하면 꾸러미 데이타베이스가 일치하지 않"
 +"게 됩니다."
-+
+ 
+-#: dnf/cli/commands/history.py:222
 +#: dnf/cli/commands/history.py:175
 +msgid "No transaction ID given"
 +msgstr "지정된 연결 ID가 없습니다"
- 
--#: dnf/cli/commands/history.py:222
++
 +#: dnf/cli/commands/history.py:179
 +#, python-brace-format
 +msgid "Transaction ID \"{0}\" not found."
@@ -11679,13 +11678,13 @@ index 449f6130..cf15d9cf 100644
 +#: dnf/cli/commands/history.py:312
  msgid "No transaction which manipulates package '{}' was found."
 -msgstr "패키지 '{}'을 (를) 사용하는 트랜잭션이 없습니다."
--
++msgstr "꾸러미 '{}'를 사용하는 연결이 없습니다."
+ 
 -#: dnf/cli/commands/history.py:305
 -#, python-brace-format
 -msgid "Transaction ID \"{id}\" not found."
 -msgstr ""
-+msgstr "꾸러미 '{}'를 사용하는 연결이 없습니다."
- 
+-
 -#: dnf/cli/commands/history.py:313
 +#: dnf/cli/commands/history.py:357
  msgid "{} exists, overwrite?"
@@ -11854,12 +11853,12 @@ index 449f6130..cf15d9cf 100644
  msgid "Package {} belongs to multiple modules, skipping"
 -msgstr "{} 패키지는 여러 모듈에 속합니다. 건너 뛰기"
 +msgstr "{} 꾸러미는 여러 모듈에 속합니다. 건너 뛰기"
-+
+ 
+-#: dnf/cli/commands/module.py:277
 +#: dnf/cli/commands/module.py:280
 +msgid "switch a module to a stream and distrosync rpm packages"
 +msgstr "모듈을 스트림과 distrosync rpm 꾸러미로 전환합니다"
- 
--#: dnf/cli/commands/module.py:277
++
 +#: dnf/cli/commands/module.py:302
  msgid "list modular packages"
 -msgstr "모듈 패키지 목록"
@@ -13309,11 +13308,12 @@ index 449f6130..cf15d9cf 100644
 -msgstr "취약한 종속 패키지 설치 중"
 +msgstr "취약한 종속 꾸러미 설치 중"
  
--#. TRANSLATORS: This is for a list of packages to be removed.
- # translation auto-copied from project subscription-manager, version 1.11.X,
- # document keys
++# translation auto-copied from project subscription-manager, version 1.11.X,
++# document keys
+ #. TRANSLATORS: This is for a list of packages to be removed.
+-# translation auto-copied from project subscription-manager, version 1.11.X,
+-# document keys
 -#: dnf/cli/output.py:1147
-+#. TRANSLATORS: This is for a list of packages to be removed.
 +#: dnf/cli/output.py:1060
  msgid "Removing"
  msgstr "삭제 중"
@@ -14287,21 +14287,21 @@ index 449f6130..cf15d9cf 100644
  msgid "Upgrading module from Fail-Safe repository is not allowed"
 -msgstr "Fail-Safe 리포지토리에서 모듈을 업그레이드할 수 없습니다"
 +msgstr "실패-방지 저장소에서 모듈을 향상 할 수 없습니다"
-+
+ 
+-#: dnf/module/module_base.py:367
 +#: dnf/module/module_base.py:422
 +#, python-brace-format
-+msgid ""
+ msgid ""
+-"Only module name is required. Ignoring unneeded information in argument: "
+-"'{}'"
 +"Argument '{argument}' matches {stream_count} streams ('{streams}') of module "
 +"'{module}', but none of the streams are enabled or default"
 +msgstr ""
 +"인수 '{argument}'는 {stream_count} 스트림 ('{streams}')과 일치합니다 (모듈의 "
 +"'{module}'), 하지만 활성화 되었거나 지정된 스트림이 없습니다"
- 
--#: dnf/module/module_base.py:367
++
 +#: dnf/module/module_base.py:509
- msgid ""
--"Only module name is required. Ignoring unneeded information in argument: "
--"'{}'"
++msgid ""
 +"Only module name is required. Ignoring unneeded information in argument: '{}'"
  msgstr "모듈 이름만 필요합니다. '{}'인수에서 불필요한 정보를 무시합니다"
  
@@ -17598,7 +17598,11 @@ index 7ede4ed8..af6396c3 100644
  msgid "Installing module from Fail-Safe repository is not allowed"
 -msgstr "不允许从失效保险仓库中安装模块"
 +msgstr "不允许从自动防故障仓库安装模块"
-+
+ 
+-#: dnf/module/module_base.py:159 dnf/module/module_base.py:193
+-#: dnf/module/module_base.py:337 dnf/module/module_base.py:355
+-#: dnf/module/module_base.py:363 dnf/module/module_base.py:417
+-#: dnf/module/module_base.py:473 dnf/module/module_base.py:539
 +#: dnf/module/module_base.py:196
 +#, python-brace-format
 +msgid "No active matches for argument '{0}' in module '{1}:{2}'"
@@ -17608,11 +17612,7 @@ index 7ede4ed8..af6396c3 100644
 +#, python-brace-format
 +msgid "Installed profile '{0}' is not available in module '{1}' stream '{2}'"
 +msgstr "在模块 '{1}' 流 '{2}' 中没有安装的配置文件 '{0}'"
- 
--#: dnf/module/module_base.py:159 dnf/module/module_base.py:193
--#: dnf/module/module_base.py:337 dnf/module/module_base.py:355
--#: dnf/module/module_base.py:363 dnf/module/module_base.py:417
--#: dnf/module/module_base.py:473 dnf/module/module_base.py:539
++
 +#: dnf/module/module_base.py:267
 +msgid "No packages available to distrosync for package name '{}'"
 +msgstr "软件包名称 '{}' 没有可用的软件包用于 distrosync"
@@ -17645,21 +17645,21 @@ index 7ede4ed8..af6396c3 100644
  msgid "Upgrading module from Fail-Safe repository is not allowed"
 -msgstr "不允许从失效保险仓库中升级模块"
 +msgstr "不允许从自动防故障仓库升级模块"
-+
+ 
+-#: dnf/module/module_base.py:367
 +#: dnf/module/module_base.py:422
 +#, python-brace-format
-+msgid ""
+ msgid ""
+-"Only module name is required. Ignoring unneeded information in argument: "
+-"'{}'"
 +"Argument '{argument}' matches {stream_count} streams ('{streams}') of module "
 +"'{module}', but none of the streams are enabled or default"
 +msgstr ""
 +"参数 '{argument}' 匹配模块 '{module}' 的 {stream_count} 流 ('{streams}') "
 +"，但是这些流都未被启用或为默认"
- 
--#: dnf/module/module_base.py:367
++
 +#: dnf/module/module_base.py:509
- msgid ""
--"Only module name is required. Ignoring unneeded information in argument: "
--"'{}'"
++msgid ""
 +"Only module name is required. Ignoring unneeded information in argument: '{}'"
  msgstr "只需要模块名。正在忽略'{}'中的无用信息"
  
@@ -20863,15 +20863,15 @@ index b991c4f0..c43c0d5f 100644
 -#: dnf/module/module_base.py:367
 +#: dnf/module/module_base.py:422
 +#, python-brace-format
-+msgid ""
+ msgid ""
+-"Only module name is required. Ignoring unneeded information in argument: "
+-"'{}'"
 +"Argument '{argument}' matches {stream_count} streams ('{streams}') of module "
 +"'{module}', but none of the streams are enabled or default"
 +msgstr ""
 +
 +#: dnf/module/module_base.py:509
- msgid ""
--"Only module name is required. Ignoring unneeded information in argument: "
--"'{}'"
++msgid ""
 +"Only module name is required. Ignoring unneeded information in argument: '{}'"
  msgstr "只需要模組名稱。忽略引數中的非必要資訊：「{}」"
  

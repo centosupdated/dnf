@@ -11,7 +11,7 @@ off to download as much packages from repository as possible.
  2 files changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/dnf/base.py b/dnf/base.py
-index b0a378c..c258a5a 100644
+index b0a378c2..c258a5a7 100644
 --- a/dnf/base.py
 +++ b/dnf/base.py
 @@ -1151,7 +1151,7 @@ class Base(object):
@@ -42,10 +42,10 @@ index b0a378c..c258a5a 100644
                  if errors._irrecoverable():
                      raise dnf.exceptions.DownloadError(errors._irrecoverable())
 diff --git a/dnf/repo.py b/dnf/repo.py
-index b454e98..bb42230 100644
+index b454e981..bb422309 100644
 --- a/dnf/repo.py
 +++ b/dnf/repo.py
-@@ -84,17 +84,17 @@ def _pkg2payload(pkg, progress, *factories):
+@@ -84,7 +84,7 @@ def _pkg2payload(pkg, progress, *factories):
      raise ValueError(_('no matching payload factory for %s') % pkg)
  
  
@@ -54,9 +54,7 @@ index b454e98..bb42230 100644
      # download packages
      def _download_sort_key(payload):
          return not hasattr(payload, 'delta')
- 
-     drpm.err.clear()
-     targets = [pload._librepo_target()
+@@ -94,7 +94,7 @@ def _download_payloads(payloads, drpm):
                 for pload in sorted(payloads, key=_download_sort_key)]
      errs = _DownloadErrors()
      try:
@@ -65,6 +63,6 @@ index b454e98..bb42230 100644
      except RuntimeError as e:
          errs._fatal = str(e)
      drpm.wait()
---
-libgit2 1.0.1
+-- 
+2.35.1
 

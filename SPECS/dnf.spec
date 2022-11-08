@@ -2,7 +2,7 @@
 %define __cmake_in_source_build 1
 
 # default dependencies
-%global hawkey_version 0.61.1
+%global hawkey_version 0.63.0-8
 %global libcomps_version 0.1.8
 %global libmodulemd_version 2.9.3
 %global rpm_version 4.14.2-35
@@ -66,26 +66,42 @@ It supports RPMs, modules and comps groups & environments.
 
 Name:           dnf
 Version:        4.7.0
-Release:        8%{?dist}
+Release:        11%{?dist}
 Summary:        %{pkg_summary}
 # For a breakdown of the licensing, see PACKAGE-LICENSING
 License:        GPLv2+
 URL:            https://github.com/rpm-software-management/dnf
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
-Patch1:         0001-Set-top-level-directory-for-unittest.patch
-Patch2:         0002-dnfrpmmiscutilspy-fix-usage-of-_.patch
-Patch3:         0003-Pass-the-package-to-rpmkeys-stdin.patch
-Patch4:         0004-Use-rpmkeys-alone-to-verify-signature.patch
-Patch5:         0005-Lower-_pkgverify_level-to-signature-for-signature-checking-with-rpmkeys.patch
-Patch6:         0006-Add-default-colors-to-documentation.patch
-Patch7:         0007-Fix-reporting-irrecoverable-errors-on-packages-download.patch
-Patch8:         0008-Add-fail_fast-parameter-to-download_payloads-methods.patch
-Patch9:         0009-comps-Make-the-install_or_skip-method-not-catch-CompsError-anymore.patch
-Patch10:        0010-doc-Improve-description-of-multilib_policyall-RhBug19966811995630.patch
-Patch11:        0011-Fix-Python-dnf-API-does-not-respect-cacheonly-RhBug1862970.patch
-Patch12:        0012-Documentation-API-notes-for-cacheonly.patch
-Patch13:        0013-Allow-destdir-option-with-modulesync-command.patch
-Patch14:        0014-Update-translations-RhBug-2017270.patch
+
+# Patches are stored in the upstream repository in this branch:
+# https://github.com/rpm-software-management/dnf/tree/rhel-8.7
+# Use "git format-patch -N" to regenerate the patch files.
+Patch0001:      0001-Set-top-level-directory-for-unittest.patch
+Patch0002:      0002-dnf-rpm-miscutils.py-fix-usage-of-_.patch
+Patch0003:      0003-Pass-the-package-to-rpmkeys-stdin.patch
+Patch0004:      0004-Use-rpmkeys-alone-to-verify-signature.patch
+Patch0005:      0005-Lower-_pkgverify_level-to-signature-for-signature-ch.patch
+Patch0006:      0006-add-default-colors-to-documentation.patch
+Patch0007:      0007-add-author.patch
+Patch0008:      0008-update-colors-according-to-libdnf-libdnf-conf-Config.patch
+Patch0009:      0009-Fix-reporting-irrecoverable-errors-on-packages-downl.patch
+Patch0010:      0010-Add-fail_fast-parameter-to-download_payloads-methods.patch
+Patch0011:      0011-comps-Make-the-install_or_skip-method-not-catch-Comp.patch
+Patch0012:      0012-doc-Improve-description-of-multilib_policy-all-RhBug.patch
+Patch0013:      0013-Fix-Python-dnf-API-does-not-respect-cacheonly-RhBug-.patch
+Patch0014:      0014-Documentation-API-notes-for-cacheonly.patch
+Patch0015:      0015-Allow-destdir-option-with-modulesync-command.patch
+Patch0016:      0016-Update-translations-RhBug-2017270.patch
+Patch0017:      0017-Add-documentation-for-query-api-flags.patch
+Patch0018:      0018-Fix-processing-of-download-errors-RhBug-2024527.patch
+Patch0019:      0019-Fix-unittests-that-relied-on-checksum-being-at-the-e.patch
+Patch0020:      0020-cli-commands-history-Fix-history-undo-on-a-Reason-Ch.patch
+Patch0021:      0021-Fix-remove-when-no-repos-are-enabled-RhBz-2064341.patch
+Patch0022:      0022-doc-Improve-proxy-configuration-option-documentation.patch
+Patch0023:      0023-Base.reset-plug-temporary-leak-of-libsolv-s-page-fil.patch
+Patch0024:      0024-doc-Describe-how-gpg-keys-are-stored-for-repo_ggpche.patch
+Patch0025:      0025-Add-only-relevant-pkgs-to-upgrade-transaction-RhBug-.patch
+Patch0026:      0026-Use-installed_all-because-installed_query-is-filtere.patch
 
 BuildArch:      noarch
 BuildRequires:  cmake
@@ -385,8 +401,21 @@ popd
 %{python3_sitelib}/%{name}/automatic/
 
 %changelog
-* Fri Mar 18 2022 Marek Blaha <mblaha@redhat.com> - 4.7.0-8
-- Update translations
+* Tue Jul 19 2022 Lukas Hrazky <lhrazky@redhat.com> - 4.7.0-11
+- [doc] Describe how gpg keys are stored for `repo_ggpcheck`
+- Add only relevant pkgs to upgrade transaction (RhBug:2097757)
+
+* Tue May 24 2022 Richard W.M. Jones <rjones@redhat.com> - 4.7.0-10
+- Backport fix for leaks of libsolv's page file descriptors in Base object
+  resolves: rhbz#2087734
+- Include instructions for regenerating patches.
+
+* Wed May 04 2022 Lukas Hrazky <lhrazky@redhat.com> - 4.7.0-8
+- Add documentation for query api flags
+- Fix processing of download errors
+- Fix history undo on a Reason Change
+- Fix remove when no repos are enabled
+- Improve "proxy" configuration option documentation
 
 * Fri Jan 14 2022 Pavla Kratochvilova <pkratoch@redhat.com> - 4.7.0-7
 - Rebuild with new release number

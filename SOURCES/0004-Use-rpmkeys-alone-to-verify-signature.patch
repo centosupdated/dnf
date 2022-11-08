@@ -1,4 +1,4 @@
-From a21880fbac479968546304beeeae3ed3bb899373 Mon Sep 17 00:00:00 2001
+From 9798e9ee85f1ba39c816fa08fd3d6168cc8b29e8 Mon Sep 17 00:00:00 2001
 From: Demi Marie Obenour <demi@invisiblethingslab.com>
 Date: Fri, 9 Apr 2021 13:03:03 -0400
 Subject: [PATCH] Use rpmkeys alone to verify signature
@@ -7,14 +7,14 @@ This avoids having to actually parse the package to check its signature,
 which reduces attack surface.  If the output of rpmkeys cannot be
 parsed, we assume the package is corrupt (the most likely cause).
 ---
- dnf/rpm/miscutils.py | 126 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++------------------------------------------------------------
+ dnf/rpm/miscutils.py | 126 ++++++++++++++++++++++---------------------
  1 file changed, 66 insertions(+), 60 deletions(-)
 
 diff --git a/dnf/rpm/miscutils.py b/dnf/rpm/miscutils.py
-index 5f2621c..9d5b286 100644
+index 5f2621c2..9d5b2860 100644
 --- a/dnf/rpm/miscutils.py
 +++ b/dnf/rpm/miscutils.py
-@@ -13,90 +13,96 @@
+@@ -13,47 +13,84 @@
  # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  # Copyright 2003 Duke University
  
@@ -124,9 +124,7 @@ index 5f2621c..9d5b286 100644
  
  def checkSig(ts, package):
      """Takes a transaction set and a package, check it's sigs,
-     return 0 if they are all fine
-     return 1 if the gpg key can't be found
-     return 2 if the header is in someway damaged
+@@ -63,40 +100,9 @@ def checkSig(ts, package):
      return 3 if the key is not trusted
      return 4 if the pkg is not gpg or pgp signed"""
  
@@ -171,6 +169,6 @@ index 5f2621c..9d5b286 100644
 +    finally:
 +        os.close(fdno)
      return value
---
-libgit2 1.0.1
+-- 
+2.35.1
 

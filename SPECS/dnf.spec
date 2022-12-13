@@ -66,7 +66,7 @@ It supports RPMs, modules and comps groups & environments.
 
 Name:           dnf
 Version:        4.7.0
-Release:        13%{?dist}
+Release:        14%{?dist}
 Summary:        %{pkg_summary}
 # For a breakdown of the licensing, see PACKAGE-LICENSING
 License:        GPLv2+
@@ -112,6 +112,7 @@ Patch0033:      0033-Allow-passing-plugin-parameters-with-dashes-in-names.patch
 Patch0034:      0034-Fix-plugins-unit-tests-unload-plugins-upon-their-del.patch
 Patch0035:      0035-Move-system-upgrade-plugin-to-core-RhBug-2054235.patch
 Patch0036:      0036-Add-support-for-rollback-of-group-upgrade-rollback-R.patch
+Patch0037:      0037-Document-changes-to-offline-upgrade-command.patch
 
 
 BuildArch:      noarch
@@ -412,7 +413,10 @@ popd
 %{python3_sitelib}/%{name}/automatic/
 
 %changelog
-* Wed Oct 26 2022 Nicola Sella <nsella@redhat.com> - 4.7.0.13
+* Wed Nov 30 2022 Nicola Sella <nsella@redhat.com> - 4.7.0-14
+- Document changes to offline-upgrade command (RhBug:1939975,2139324)
+
+* Wed Oct 26 2022 Nicola Sella <nsella@redhat.com> - 4.7.0-13
 - Add support for rollback of group upgrade rollback (RhBug:2016070)
 - Move system-upgrade plugin to core (RhBug:2054235)
 - Fix plugins unit tests + unload plugins upon their deletion (RhBug:2134309)

@@ -66,7 +66,7 @@ It supports RPMs, modules and comps groups & environments.
 
 Name:           dnf
 Version:        4.7.0
-Release:        15.1%{?dist}
+Release:        16.1%{?dist}
 Summary:        %{pkg_summary}
 # For a breakdown of the licensing, see PACKAGE-LICENSING
 License:        GPLv2+
@@ -115,6 +115,7 @@ Patch0036:      0036-Add-support-for-rollback-of-group-upgrade-rollback-R.patch
 Patch0037:      0037-Document-changes-to-offline-upgrade-command.patch
 Patch0038:      0038-Better-explain-traceback-of-rpm.error-with-dnf.patch
 Patch0039:      0039-Ignore-processing-variable-files-with-unsupported-en.patch
+Patch0040:      0040-Update-translations.patch
 
 
 
@@ -421,6 +422,12 @@ popd
 %{python3_sitelib}/%{name}/automatic/
 
 %changelog
+* Sun Apr 02 2023 Davide Cavalca <dcavalca@centosproject.org> - 4.7.0-16.1
+- Rebuild for Hyperscale
+
+* Wed Mar 08 2023 Marek Blaha <mblaha@redhat.com> - 4.7.0-16
+- Update translations
+
 * Thu Jan 19 2023 Davide Cavalca <dcavalca@centosproject.org> - 4.7.0-15.1
 - Rebuild for Hyperscale
 

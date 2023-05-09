@@ -8,7 +8,7 @@
 %global rpm_version 4.14.0
 
 # conflicts
-%global conflicts_dnf_plugins_core_version 4.0.24-3
+%global conflicts_dnf_plugins_core_version 4.0.26
 %global conflicts_dnf_plugins_extras_version 4.0.4
 %global conflicts_dnfdaemon_version 0.3.19
 
@@ -65,20 +65,20 @@
 It supports RPMs, modules and comps groups & environments.
 
 Name:           dnf
-Version:        4.12.0
-Release:        4%{?dist}
+Version:        4.14.0
+Release:        5%{?dist}
 Summary:        %{pkg_summary}
 # For a breakdown of the licensing, see PACKAGE-LICENSING
 License:        GPLv2+
 URL:            https://github.com/rpm-software-management/dnf
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
+Patch1:         0001-Pass-whole-URL-in-relativeUrl-to-PackageTarget-for-R.patch
+Patch2:         0002-Document-changes-to-offline-upgrade-command-RhBug-19.patch
+Patch3:         0003-Move-system-upgrade-plugin-to-core-RhBug-2054235.patch
+Patch4:         0004-Fix-plugins-unit-tests.patch
+Patch5:         0005-Ignore-processing-variable-files-with-unsupported-en.patch
+Patch6:         0006-Update-translations.patch
 
-# Upstream commit which fixes leak of libsolv's page file descriptors.
-# https://github.com/rpm-software-management/dnf/commit/5ce5ed1ea08ad6e198c1c1642c4d9ea2db6eab86
-Patch0001:      0001-Base.reset-plug-temporary-leak-of-libsolv-s-page-fil.patch
-Patch0002:      0002-Add-only-relevant-pkgs-to-upgrade-transaction-RhBug-.patch
-Patch0003:      0003-Use-installed_all-because-installed_query-is-filtere.patch
-Patch0004:      0004-Update-translations-RHEL-9.1.patch
 BuildArch:      noarch
 BuildRequires:  cmake
 BuildRequires:  gettext
@@ -134,13 +134,12 @@ Common data and configuration files for DNF
 %package -n %{yum_subpackage_name}
 Requires:       %{name} = %{version}-%{release}
 Summary:        %{pkg_summary}
-%if 0%{?fedora}
-%if 0%{?fedora} >= 31
+
+%if 0%{?fedora} && 0%{?fedora} < 31
+Conflicts:      yum < 3.4.3-505
+%else
 Provides:       %{name}-yum = %{version}-%{release}
 Obsoletes:      %{name}-yum < 5
-%else
-Conflicts:      yum < 3.4.3-505
-%endif
 %endif
 
 %description -n %{yum_subpackage_name}
@@ -367,6 +366,33 @@ popd
 %{python3_sitelib}/%{name}/automatic/
 
 %changelog
+* Wed Mar 15 2023 Marek Blaha <mblaha@redhat.com> - 4.14.0-5
+- Update translations
+
+* Thu Jan 05 2023 Nicola Sella <nsella@redhat.com> - 4.14.0-4
+- Ignore processing variable files with unsupported encoding (RhBug:2148871)
+
+* Wed Dec 07 2022 Nicola Sella <nsella@redhat.com> - 4.14.0-3
+- Move system-upgrade plugin to core (RhBug:2131288)
+- offline-upgrade: add support for security filters (RhBug:1939975,2139326)
+- Fix plugins unit tests + unload plugins upon their deletion 
+
+* Mon Oct 31 2022 Nicola Sella <nsella@redhat.com> - 4.14.0-2
+- Pass whole URL in relativeUrl to PackageTarget for RPM URL download
+
+* Thu Sep 22 2022 Lukas Hrazky <lhrazky@redhat.com> - 4.14.0-1
+- Update to 4.14.0
+- Add doc related to --destdir and --downloadonly options (RhBug:2100811)
+- Fix broken dependencies error reporting (RhBug:2088422)
+- Add support for group upgrade rollback (RhBug:2016070)
+- Expose plugin unload method to API (RhBug:2047251)
+- Fix upgrade from file to noarch pkg (RhBug:2006018)
+- Allow passing plugin parameters with dashes in names (RhBug:1980712)
+- Don't include resolved advisories for obsoletes with sec. filters (RhBug:2101421)
+- Add only relevant pkgs to upgrade transaction (RhBug:2097757)
+- doc: Describe how gpg keys are stored for `repo_ggpcheck` (RhBug:2020678)
+- bash-completion: use sqlite cache when available
+
 * Thu Sep 15 2022 Marek Blaha <mblaha@redhat.com> - 4.12.0-4
 - Update translations
 

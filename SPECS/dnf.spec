@@ -66,7 +66,7 @@ It supports RPMs, modules and comps groups & environments.
 
 Name:           dnf
 Version:        4.7.0
-Release:        11%{?dist}
+Release:        16%{?dist}
 Summary:        %{pkg_summary}
 # For a breakdown of the licensing, see PACKAGE-LICENSING
 License:        GPLv2+
@@ -102,6 +102,22 @@ Patch0023:      0023-Base.reset-plug-temporary-leak-of-libsolv-s-page-fil.patch
 Patch0024:      0024-doc-Describe-how-gpg-keys-are-stored-for-repo_ggpche.patch
 Patch0025:      0025-Add-only-relevant-pkgs-to-upgrade-transaction-RhBug-.patch
 Patch0026:      0026-Use-installed_all-because-installed_query-is-filtere.patch
+Patch0027:      0027-Don-t-include-resolved-advisories-for-obsoletes-with.patch
+Patch0028:      0028-Set-default-value-for-variable-to-prevent-crash-RhBu.patch
+Patch0029:      0029-Add-doc-related-to-destdir-and-downloadonly-options-.patch
+Patch0030:      0030-Expose-plugin-unload-method-to-API-RhBug-2047251.patch
+Patch0031:      0031-Add-support-for-group-upgrade-rollback-RhBug-2016070.patch
+Patch0032:      0032-Fix-upgrade-from-file-to-noarch-pkg-RhBug-2006018.patch
+Patch0033:      0033-Allow-passing-plugin-parameters-with-dashes-in-names.patch
+Patch0034:      0034-Fix-plugins-unit-tests-unload-plugins-upon-their-del.patch
+Patch0035:      0035-Move-system-upgrade-plugin-to-core-RhBug-2054235.patch
+Patch0036:      0036-Add-support-for-rollback-of-group-upgrade-rollback-R.patch
+Patch0037:      0037-Document-changes-to-offline-upgrade-command.patch
+Patch0038:      0038-Better-explain-traceback-of-rpm.error-with-dnf.patch
+Patch0039:      0039-Ignore-processing-variable-files-with-unsupported-en.patch
+Patch0040:      0040-Update-translations.patch
+
+
 
 BuildArch:      noarch
 BuildRequires:  cmake
@@ -401,6 +417,30 @@ popd
 %{python3_sitelib}/%{name}/automatic/
 
 %changelog
+* Wed Mar 08 2023 Marek Blaha <mblaha@redhat.com> - 4.7.0-16
+- Update translations
+
+* Thu Jan 05 2023 Nicola Sella <nsella@redhat.com> - 4.7.0-15
+- Ignore processing variable files with unsupported encoding (RhBug:2141215)
+- Better explain traceback of rpm.error with dnf
+
+* Wed Nov 30 2022 Nicola Sella <nsella@redhat.com> - 4.7.0-14
+- Document changes to offline-upgrade command (RhBug:1939975,2139324)
+
+* Wed Oct 26 2022 Nicola Sella <nsella@redhat.com> - 4.7.0-13
+- Add support for rollback of group upgrade rollback (RhBug:2016070)
+- Move system-upgrade plugin to core (RhBug:2054235)
+- Fix plugins unit tests + unload plugins upon their deletion (RhBug:2134309)
+
+* Tue Sep 13 2022 Lukas Hrazky <lhrazky@redhat.com> - 4.7.0-12
+- Allow passing plugin parameters with dashes in names (RhBug:1980712)
+- Fix upgrade from file to noarch pkg (RhBug:2006018)
+- Add support for group upgrade rollback (RhBug:2016070)
+- Expose plugin unload method to API (RhBug:2047251)
+- Add doc related to --destdir and --downloadonly options (RhBug:2100811)
+- Set default value for variable to prevent crash (RhBug:2091636)
+- Don't include resolved advisories for obsoletes with sec. filters (RhBug:2101421)
+
 * Tue Jul 19 2022 Lukas Hrazky <lhrazky@redhat.com> - 4.7.0-11
 - [doc] Describe how gpg keys are stored for `repo_ggpcheck`
 - Add only relevant pkgs to upgrade transaction (RhBug:2097757)
